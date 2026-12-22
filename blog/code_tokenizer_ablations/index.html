@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- This site was created with Hugo Blox. https://hugoblox.com -->
-<!-- Last Published: December 21, 2026 --><html lang="en-us" dir="ltr"
+<!-- Last Published: December 22, 2026 --><html lang="en-us" dir="ltr"
       data-wc-theme-default="system">
   
 <head>
@@ -70,7 +70,7 @@
   
     
       
-        <link rel="stylesheet" href="/css/_entry.d8bfcb9a5e06f4ca1c04ec6b57b64becaba532b9e8d82ecdc3a3aefe408a2627.css" integrity="sha256-2L/Lml4G9MocBOxrV7ZL7KulMrno2C7Nw6Ou/kCKJic=" crossorigin="anonymous">
+        <link rel="stylesheet" href="/css/_entry.b4432a711e4052ef7a3139df768286b13d5cf2cd819b7a8de761418236e3a757.css" integrity="sha256-tEMqcR5AUu96MTnfdoKGsT1c8s2Bm3qN52FBgjbjp1c=" crossorigin="anonymous">
       
     
   
@@ -84,7 +84,7 @@
 
   
     
-    <link href="/css/custom.min.b0936463ced8014a361c211c08a714fc253bfe2e324b602e185ad5f0718c1388.css" rel="stylesheet" />
+    <link href="/css/custom.min.cd704874134f087db2b4910d5fd4723deb9e1ebaea2f99e07b6b701d11f522c3.css" rel="stylesheet" />
   
 
   <script src="/js/hb-head.min.01cd73a09512f0fc45bed2c68f9f9a23041c57dafb87c91cf91373611031bd84.js" integrity="sha256-Ac1zoJUS8PxFvtLGj5&#43;aIwQcV9r7h8kc&#43;RNzYRAxvYQ=" crossorigin="anonymous"></script>
@@ -1216,6 +1216,8 @@
         
         
         <h1 class="text-4xl font-bold mb-4">Tokenizer Code Ablations</h1>
+        
+        
         <div class="text-gray-500 mb-8">
           September 7, 2026
         </div>
@@ -2207,73 +2209,102 @@ The caveats, so this stays honest. Each of these rates comes from a single train
 
     
     <div class="hidden lg:block lg:col-span-1">
-      <div class="sticky top-24 p-6 border-l border-gray-200 dark:border-gray-700">
-        <h2 class="text-lg font-bold mb-4 uppercase tracking-wider text-gray-600 dark:text-gray-400">
-          On this page
-        </h2>
+      <div class="sticky top-24 p-6 border-l border-gray-200 dark:border-gray-700 hb-scrollbar overflow-y-auto max-h-[calc(100vh-8rem)]">
         
-        <nav id="TableOfContents">
-          <nav id="TableOfContents">
-  <ul>
-    <li><a href="#mbpp-from-0000-to-0250-changing-only-the-tokenizer">MBPP from 0.000 to 0.250, changing only the tokenizer</a>
-      <ul>
-        <li><a href="#background-and-preliminaries">Background and preliminaries</a>
-          <ul>
-            <li><a href="#how-a-tokenizer-is-built">How a tokenizer is built</a>
-              <ul>
-                <li><a href="#pretokenization">Pretokenization</a></li>
-                <li><a href="#learning-algorithms">Learning Algorithms</a></li>
-              </ul>
-            </li>
-            <li><a href="#what-we-trained">What we trained</a></li>
-            <li><a href="#how-we-evaluated">How we evaluated</a></li>
-          </ul>
-        </li>
-        <li><a href="#tokenizing-code">Tokenizing code</a>
-          <ul>
-            <li><a href="#the-new-line-vs-performance-association-across-all-58-tokenizers">The new-line vs. performance association across all 58 tokenizers</a></li>
-            <li><a href="#new-line-characters-in-a-token--bad">New line characters in a token = bad?</a></li>
-            <li><a href="#pretokenization-choices-that-permit-whitespace-inside-tokens">Pretokenization choices that permit whitespace inside tokens</a></li>
-            <li><a href="#open-source-tokenizers">Open-source tokenizers</a></li>
-          </ul>
-        </li>
-        <li><a href="#controlled-comparisons">Controlled comparisons</a>
-          <ul>
-            <li><a href="#differing-one-regex-clause">Differing one regex clause</a></li>
-            <li><a href="#changing-line-break-treatment-in-an-unrelated-tokenizer-family">Changing line break treatment in an unrelated tokenizer family</a></li>
-            <li><a href="#varying-regex-clause-and-tokenizer-training-corpus-independently">Varying regex clause and tokenizer training corpus independently</a></li>
-          </ul>
-        </li>
-        <li><a href="#how-the-failing-generations-fail">How the failing generations fail</a>
-          <ul>
-            <li><a href="#does-using-a-fused-entry-break-the-generation-it-appears-in">Does using a fused entry break the generation it appears in?</a></li>
-          </ul>
-        </li>
-        <li><a href="#failing-models-and-evaluations-that-do-not-show-the-defect">Failing models and evaluations that do not show the defect</a>
-          <ul>
-            <li><a href="#the-three-scores-of-0000">The three scores of 0.000</a></li>
-            <li><a href="#humaneval">HumanEval</a></li>
-            <li><a href="#code-bits-per-byte">Code bits per byte</a></li>
-          </ul>
-        </li>
-        <li><a href="#byte-coverage">Byte coverage</a></li>
-        <li><a href="#scope-and-limitations">Scope and limitations</a></li>
-        <li><a href="#checklists">Checklists</a></li>
-        <li><a href="#appendix-a-pretokenization-rules-used-in-this-study">Appendix A: pretokenization rules used in this study</a></li>
-        <li><a href="#appendix-b-evaluation-details-seed-noise-and-the-prompt-boundary">Appendix B: evaluation details: seed noise and the prompt boundary</a>
-          <ul>
-            <li><a href="#seed-noise-in-a-single-run">Seed noise in a single run</a></li>
-            <li><a href="#evaluation-configuration-ablations-bos-and-prompt-boundary">Evaluation-configuration ablations (BOS and prompt boundary)</a></li>
-          </ul>
-        </li>
-        <li><a href="#appendix-c-tokenizer-only-metrics-and-the-configuration-family-panel">Appendix C: tokenizer-only metrics and the configuration-family panel</a></li>
-        <li><a href="#appendix-d-statistical-tests">Appendix D: statistical tests</a></li>
-        <li><a href="#references">References</a></li>
-      </ul>
-    </li>
-  </ul>
-</nav>
-        </nav>
+        <nav aria-label="table of contents" class="text-sm [hyphens:auto]"><p class="mb-4 font-semibold tracking-tight">On this page</p><ul>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#background-and-preliminaries">Background and preliminaries</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#how-a-tokenizer-is-built">How a tokenizer is built</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#pretokenization">Pretokenization</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#learning-algorithms">Learning Algorithms</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#what-we-trained">What we trained</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#how-we-evaluated">How we evaluated</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#tokenizing-code">Tokenizing code</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#the-new-line-vs-performance-association-across-all-58-tokenizers">The new-line vs. performance association across all 58 tokenizers</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#new-line-characters-in-a-token--bad">New line characters in a token = bad?</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#pretokenization-choices-that-permit-whitespace-inside-tokens">Pretokenization choices that permit whitespace inside tokens</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#open-source-tokenizers">Open-source tokenizers</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#controlled-comparisons">Controlled comparisons</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#differing-one-regex-clause">Differing one regex clause</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#changing-line-break-treatment-in-an-unrelated-tokenizer-family">Changing line break treatment in an unrelated tokenizer family</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#varying-regex-clause-and-tokenizer-training-corpus-independently">Varying regex clause and tokenizer training corpus independently</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#how-the-failing-generations-fail">How the failing generations fail</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#does-using-a-fused-entry-break-the-generation-it-appears-in">Does using a fused entry break the generation it appears in?</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#failing-models-and-evaluations-that-do-not-show-the-defect">Failing models and evaluations that do not show the defect</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#the-three-scores-of-0000">The three scores of 0.000</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#humaneval">HumanEval</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#code-bits-per-byte">Code bits per byte</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#byte-coverage">Byte coverage</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#scope-and-limitations">Scope and limitations</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#checklists">Checklists</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#appendix-a-pretokenization-rules-used-in-this-study">Appendix A: pretokenization rules used in this study</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#appendix-b-evaluation-details-seed-noise-and-the-prompt-boundary">Appendix B: evaluation details: seed noise and the prompt boundary</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#seed-noise-in-a-single-run">Seed noise in a single run</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#evaluation-configuration-ablations-bos-and-prompt-boundary">Evaluation-configuration ablations (BOS and prompt boundary)</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#appendix-c-tokenizer-only-metrics-and-the-configuration-family-panel">Appendix C: tokenizer-only metrics and the configuration-family panel</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#appendix-d-statistical-tests">Appendix D: statistical tests</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#references">References</a>
+      </li></ul></nav>
       </div>
     </div>
 

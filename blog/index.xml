@@ -21,6 +21,8 @@
 .scaling-post blockquote { font-style: normal !important; font-weight: inherit !important; quotes: none !important; }
 .scaling-post blockquote p, .scaling-post blockquote li { font-style: normal !important; }
 .scaling-post blockquote p::before, .scaling-post blockquote p::after { content: none !important; }
+/* Side margins for this post only (the site layout&#39;s outer wrapper is 95vw). */
+div[class*=&#34;max-w-[95vw]&#34;]:has(.scaling-post) { max-width: 82vw !important; }
 &lt;/style&gt;
 &lt;div class=&#34;scaling-post&#34;&gt;
 
@@ -892,10 +894,12 @@ Suppose, for instance, we have trained models with up to 150M parameters and wan
 &lt;/ul&gt;
 &lt;p&gt;Prior work has thus identified numerous factors that affect scaling-law estimates and provided recommendations for obtaining better estimates. A somewhat different question has received less systematic attention: given a particular conclusion we intend to draw from a scaling law, what evidence would justify that conclusion? Recommendations that improve the accuracy of loss predictions, for instance, need not improve the reliability of the scientific conclusions we draw from the coefficients of the same formula.&lt;/p&gt;
 &lt;p&gt;In this post, we draw on established concepts from statistical modeling to distinguish the different properties of a scaling-law analysis for which we need evidence. Across four common uses of scaling laws, we empirically demonstrate why seemingly reassuring assessments can be insufficient to support the intended conclusion. We bring together these statistical concepts and empirical findings to discuss which assessments researchers should consider, how to interpret their results, and, importantly, what those results do not establish.&lt;/p&gt;
-&lt;h3 id=&#34;concluding-remarks&#34;&gt;Concluding remarks&lt;/h3&gt;
+&lt;h2 id=&#34;concluding-remarks&#34;&gt;Concluding remarks&lt;/h2&gt;
 &lt;p&gt;Scaling laws have become an important means of acquiring scientific knowledge about language models. They allow us to study relationships that we could not readily study through direct experimentation and to make decisions about experiments that would otherwise be prohibitively expensive to conduct.&lt;/p&gt;
 &lt;p&gt;One of the benefits of using relatively simple statistical &lt;span style=&#34;color: green;&#34;&gt;models&lt;/span&gt; is that we have a considerable body of knowledge about how to assess their reliability. We should be taking advantage of it. As we have seen throughout this post, the evidence that a formula describes our observations well can be quite different from the evidence we need to justify the conclusions we draw from it.&lt;/p&gt;
 &lt;p&gt;The question, then, is not whether we should trust scaling laws in general, but what evidence we have for the particular conclusions we intend to draw from them.&lt;/p&gt;
+&lt;h2 id=&#34;acknowledgments&#34;&gt;Acknowledgments&lt;/h2&gt;
+&lt;p&gt;We thank Craig Schmidt and Michael Krumdick for feedback and recommendations that improved the post. This project is funded by the European Union (ERC, RESPECT-LM, 101222478). Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Council. Neither the European Union nor the granting authority can be held responsible for them.&lt;/p&gt;
 &lt;h2 id=&#34;appendix&#34;&gt;Appendix&lt;/h2&gt;
 &lt;h3 id=&#34;general-fitting-procedure&#34;&gt;General fitting procedure&lt;/h3&gt;
 &lt;p&gt;Unless stated otherwise, we fit scaling laws by minimizing the sum of the Huber losses of the residuals in log loss, with threshold $10^{-3}$. For the standard Chinchilla formula, we optimize $\log E$, $\log A$, $\log B$, $\alpha$, and $\beta$ using L-BFGS-B from the 20 best of 243 grid initializations (three values per coefficient). Refits also consider the original fit as an initialization. Optimizing the logarithms makes $E$, $A$, and $B$ positive in exact arithmetic, although numerical underflow can produce values effectively equal to zero. We do not constrain $\alpha$ or $\beta$ in this implementation. For fits used to determine compute-optimal configurations, we require the fitted exponents to be positive. The fitted loss at a fixed product of model size and token count is then strictly convex in log model size, so its stationary point is the minimum under the compute constraint.&lt;/p&gt;

@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- This site was created with Hugo Blox. https://hugoblox.com -->
-<!-- Last Published: December 21, 2026 --><html lang="en-us" dir="ltr"
+<!-- Last Published: December 22, 2026 --><html lang="en-us" dir="ltr"
       data-wc-theme-default="system">
   
 <head>
@@ -70,7 +70,7 @@
   
     
       
-        <link rel="stylesheet" href="/css/_entry.d8bfcb9a5e06f4ca1c04ec6b57b64becaba532b9e8d82ecdc3a3aefe408a2627.css" integrity="sha256-2L/Lml4G9MocBOxrV7ZL7KulMrno2C7Nw6Ou/kCKJic=" crossorigin="anonymous">
+        <link rel="stylesheet" href="/css/_entry.b4432a711e4052ef7a3139df768286b13d5cf2cd819b7a8de761418236e3a757.css" integrity="sha256-tEMqcR5AUu96MTnfdoKGsT1c8s2Bm3qN52FBgjbjp1c=" crossorigin="anonymous">
       
     
   
@@ -84,7 +84,7 @@
 
   
     
-    <link href="/css/custom.min.b0936463ced8014a361c211c08a714fc253bfe2e324b602e185ad5f0718c1388.css" rel="stylesheet" />
+    <link href="/css/custom.min.cd704874134f087db2b4910d5fd4723deb9e1ebaea2f99e07b6b701d11f522c3.css" rel="stylesheet" />
   
 
   <script src="/js/hb-head.min.01cd73a09512f0fc45bed2c68f9f9a23041c57dafb87c91cf91373611031bd84.js" integrity="sha256-Ac1zoJUS8PxFvtLGj5&#43;aIwQcV9r7h8kc&#43;RNzYRAxvYQ=" crossorigin="anonymous"></script>
@@ -1216,6 +1216,8 @@
         
         
         <h1 class="text-4xl font-bold mb-4">UnigramLM: An Attempt at Writing The Missing Manual</h1>
+        
+        
         <div class="text-gray-500 mb-8">
           March 16, 2026
         </div>
@@ -1739,72 +1741,78 @@ bringing the vocabulary down to the exact target size.</p>
 
     
     <div class="hidden lg:block lg:col-span-1">
-      <div class="sticky top-24 p-6 border-l border-gray-200 dark:border-gray-700">
-        <h2 class="text-lg font-bold mb-4 uppercase tracking-wider text-gray-600 dark:text-gray-400">
-          On this page
-        </h2>
+      <div class="sticky top-24 p-6 border-l border-gray-200 dark:border-gray-700 hb-scrollbar overflow-y-auto max-h-[calc(100vh-8rem)]">
         
-        <nav id="TableOfContents">
-          <nav id="TableOfContents">
-  <ul>
-    <li>
-      <ul>
-        <li><a href="#intro-and-motivation">Intro and motivation</a>
-          <ul>
-            <li><a href="#why-look-at-unigramlm-now-and-not-just-make-bpe-better">Why look at UnigramLM now (and not just &ldquo;make BPE better&rdquo;)?</a></li>
-            <li><a href="#why-this-blog-post">Why this blog post</a></li>
-          </ul>
-        </li>
-        <li><a href="#sec:background">Tokenization Background and Notation</a></li>
-        <li><a href="#what-you-came-here-for---unigramlm">What you came here for - UnigramLM</a>
-          <ul>
-            <li><a href="#sec:gen_model">Generative model</a>
-              <ul>
-                <li><a href="#a-sidebar-on-the-length-prior">A sidebar on the length prior.</a></li>
-                <li><a href="#some-useful-relationships-between--and-">Some useful relationships between  and .</a></li>
-              </ul>
-            </li>
-            <li><a href="#inference">Inference</a>
-              <ul>
-                <li><a href="#another-sidebar-on-the-length-prior">Another sidebar on the length prior.</a></li>
-              </ul>
-            </li>
-            <li><a href="#learning-model-parameters">Learning Model Parameters</a></li>
-            <li><a href="#sec:unigram_em">The Expectation-Maximization Algorithm in the Context of UnigramLM</a>
-              <ul>
-                <li><a href="#observed-data-log-likelihood-and-jensens-inequality">Observed data log-likelihood and Jensen&rsquo;s inequality.</a></li>
-              </ul>
-            </li>
-            <li><a href="#the-unigramlm-algorithm">The UnigramLM Algorithm</a>
-              <ul>
-                <li><a href="#sec:approx_loss">Approximations of </a></li>
-                <li><a href="#sec:pseudocode">Concise Pseudocode</a></li>
-              </ul>
-            </li>
-          </ul>
-        </li>
-        <li><a href="#implementation-in-the-sentencepiece-library">Implementation in the SentencePiece library</a>
-          <ul>
-            <li>
-              <ul>
-                <li><a href="#text-preprocessing">Text Preprocessing.</a></li>
-                <li><a href="#initialization">Initialization.</a></li>
-                <li><a href="#em-updates">EM Updates.</a></li>
-                <li><a href="#pruning">Pruning.</a></li>
-              </ul>
-            </li>
-          </ul>
-        </li>
-        <li><a href="#conclusions">Conclusions</a>
-          <ul>
-            <li><a href="#acknowledgements">Acknowledgements</a></li>
-          </ul>
-        </li>
-      </ul>
-    </li>
-  </ul>
-</nav>
-        </nav>
+        <nav aria-label="table of contents" class="text-sm [hyphens:auto]"><p class="mb-4 font-semibold tracking-tight">On this page</p><ul>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#intro-and-motivation">Intro and motivation</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#why-look-at-unigramlm-now-and-not-just-make-bpe-better">Why look at UnigramLM now (and not just “make BPE better”)?</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#why-this-blog-post">Why this blog post</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#secbackground">Tokenization Background and Notation</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#what-you-came-here-for---unigramlm">What you came here for - UnigramLM</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#secgen_model">Generative model</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#a-sidebar-on-the-length-prior">A sidebar on the length prior.</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#some-useful-relationships-between--and-">Some useful relationships between  and .</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#inference">Inference</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#another-sidebar-on-the-length-prior">Another sidebar on the length prior.</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#learning-model-parameters">Learning Model Parameters</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#secunigram_em">The Expectation-Maximization Algorithm in the Context of UnigramLM</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#observed-data-log-likelihood-and-jensens-inequality">Observed data log-likelihood and Jensen’s inequality.</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#the-unigramlm-algorithm">The UnigramLM Algorithm</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#secapprox_loss">Approximations of </a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#secpseudocode">Concise Pseudocode</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#implementation-in-the-sentencepiece-library">Implementation in the SentencePiece library</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#text-preprocessing">Text Preprocessing.</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#initialization">Initialization.</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#em-updates">EM Updates.</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#pruning">Pruning.</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#conclusions">Conclusions</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#acknowledgements">Acknowledgements</a>
+      </li></ul></nav>
       </div>
     </div>
 

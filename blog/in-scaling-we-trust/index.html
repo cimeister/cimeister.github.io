@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- This site was created with Hugo Blox. https://hugoblox.com -->
-<!-- Last Published: December 21, 2026 --><html lang="en-us" dir="ltr"
+<!-- Last Published: December 22, 2026 --><html lang="en-us" dir="ltr"
       data-wc-theme-default="system">
   
 <head>
@@ -70,7 +70,7 @@
   
     
       
-        <link rel="stylesheet" href="/css/_entry.d8bfcb9a5e06f4ca1c04ec6b57b64becaba532b9e8d82ecdc3a3aefe408a2627.css" integrity="sha256-2L/Lml4G9MocBOxrV7ZL7KulMrno2C7Nw6Ou/kCKJic=" crossorigin="anonymous">
+        <link rel="stylesheet" href="/css/_entry.b4432a711e4052ef7a3139df768286b13d5cf2cd819b7a8de761418236e3a757.css" integrity="sha256-tEMqcR5AUu96MTnfdoKGsT1c8s2Bm3qN52FBgjbjp1c=" crossorigin="anonymous">
       
     
   
@@ -84,7 +84,7 @@
 
   
     
-    <link href="/css/custom.min.b0936463ced8014a361c211c08a714fc253bfe2e324b602e185ad5f0718c1388.css" rel="stylesheet" />
+    <link href="/css/custom.min.cd704874134f087db2b4910d5fd4723deb9e1ebaea2f99e07b6b701d11f522c3.css" rel="stylesheet" />
   
 
   <script src="/js/hb-head.min.01cd73a09512f0fc45bed2c68f9f9a23041c57dafb87c91cf91373611031bd84.js" integrity="sha256-Ac1zoJUS8PxFvtLGj5&#43;aIwQcV9r7h8kc&#43;RNzYRAxvYQ=" crossorigin="anonymous"></script>
@@ -1216,6 +1216,10 @@
         
         
         <h1 class="text-4xl font-bold mb-4">In Scaling We Trust?</h1>
+        
+        
+        <div class="text-lg mb-2">Clara Meister, Ayush Tarun, Sean McLeish</div>
+        
         <div class="text-gray-500 mb-8">
           December 21, 2026
         </div>
@@ -1225,6 +1229,8 @@
 .scaling-post blockquote { font-style: normal !important; font-weight: inherit !important; quotes: none !important; }
 .scaling-post blockquote p, .scaling-post blockquote li { font-style: normal !important; }
 .scaling-post blockquote p::before, .scaling-post blockquote p::after { content: none !important; }
+/* Side margins for this post only (the site layout's outer wrapper is 95vw). */
+div[class*="max-w-[95vw]"]:has(.scaling-post) { max-width: 82vw !important; }
 </style>
 <div class="scaling-post">
 
@@ -2056,10 +2062,12 @@ Suppose, for instance, we have trained models with up to 150M parameters and wan
 </ul>
 <p>Prior work has thus identified numerous factors that affect scaling-law estimates and provided recommendations for obtaining better estimates. A somewhat different question has received less systematic attention: given a particular conclusion we intend to draw from a scaling law, what evidence would justify that conclusion? Recommendations that improve the accuracy of loss predictions, for instance, need not improve the reliability of the scientific conclusions we draw from the coefficients of the same formula.</p>
 <p>In this post, we draw on established concepts from statistical modeling to distinguish the different properties of a scaling-law analysis for which we need evidence. Across four common uses of scaling laws, we empirically demonstrate why seemingly reassuring assessments can be insufficient to support the intended conclusion. We bring together these statistical concepts and empirical findings to discuss which assessments researchers should consider, how to interpret their results, and, importantly, what those results do not establish.</p>
-<h3 id="concluding-remarks">Concluding remarks</h3>
+<h2 id="concluding-remarks">Concluding remarks</h2>
 <p>Scaling laws have become an important means of acquiring scientific knowledge about language models. They allow us to study relationships that we could not readily study through direct experimentation and to make decisions about experiments that would otherwise be prohibitively expensive to conduct.</p>
 <p>One of the benefits of using relatively simple statistical <span style="color: green;">models</span> is that we have a considerable body of knowledge about how to assess their reliability. We should be taking advantage of it. As we have seen throughout this post, the evidence that a formula describes our observations well can be quite different from the evidence we need to justify the conclusions we draw from it.</p>
 <p>The question, then, is not whether we should trust scaling laws in general, but what evidence we have for the particular conclusions we intend to draw from them.</p>
+<h2 id="acknowledgments">Acknowledgments</h2>
+<p>We thank Craig Schmidt and Michael Krumdick for feedback and recommendations that improved the post. This project is funded by the European Union (ERC, RESPECT-LM, 101222478). Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Council. Neither the European Union nor the granting authority can be held responsible for them.</p>
 <h2 id="appendix">Appendix</h2>
 <h3 id="general-fitting-procedure">General fitting procedure</h3>
 <p>Unless stated otherwise, we fit scaling laws by minimizing the sum of the Huber losses of the residuals in log loss, with threshold $10^{-3}$. For the standard Chinchilla formula, we optimize $\log E$, $\log A$, $\log B$, $\alpha$, and $\beta$ using L-BFGS-B from the 20 best of 243 grid initializations (three values per coefficient). Refits also consider the original fit as an initialization. Optimizing the logarithms makes $E$, $A$, and $B$ positive in exact arithmetic, although numerical underflow can produce values effectively equal to zero. We do not constrain $\alpha$ or $\beta$ in this implementation. For fits used to determine compute-optimal configurations, we require the fitted exponents to be positive. The fitted loss at a fixed product of model size and token count is then strictly convex in log model size, so its stationary point is the minimum under the compute constraint.</p>
@@ -2757,108 +2765,147 @@ For the three-coefficient formula in Case 4, the implementation uses $N/10^8$ as
 
     
     <div class="hidden lg:block lg:col-span-1">
-      <div class="sticky top-24 p-6 border-l border-gray-200 dark:border-gray-700">
-        <h2 class="text-lg font-bold mb-4 uppercase tracking-wider text-gray-600 dark:text-gray-400">
-          On this page
-        </h2>
+      <div class="sticky top-24 p-6 border-l border-gray-200 dark:border-gray-700 hb-scrollbar overflow-y-auto max-h-[calc(100vh-8rem)]">
         
-        <nav id="TableOfContents">
-          <nav id="TableOfContents">
-  <ul>
-    <li>
-      <ul>
-        <li><a href="#defining-scaling-law-reliability">Defining scaling law reliability</a>
-          <ul>
-            <li><a href="#motivating-example-quantifying-our-scaling-law-fits-reliability">Motivating example: Quantifying our scaling-law fit&rsquo;s reliability</a></li>
-          </ul>
-        </li>
-        <li><a href="#part-i-sparknotes-from-stats-101-scaling-laws-edition">Part I: SparkNotes from Stats 101, Scaling Laws Edition</a>
-          <ul>
-            <li><a href="#1-identifiability">1. Identifiability</a></li>
-            <li><a href="#2-inferential-validity">2. Inferential validity</a></li>
-            <li><a href="#3-model-validity">3. Model validity</a></li>
-            <li><a href="#putting-the-pieces-together">Putting the pieces together</a></li>
-          </ul>
-        </li>
-        <li><a href="#part-ii-when-scaling-law-conclusions-go-wrong">Part II: When scaling-law conclusions go wrong</a>
-          <ul>
-            <li><a href="#case-1-finding-an-effect-that-isnt-there">Case 1: Finding an effect that isn&rsquo;t there</a>
-              <ul>
-                <li><a href="#experimental-setup-and-results">Experimental setup and results</a></li>
-              </ul>
-            </li>
-            <li><a href="#case-2-an-exceptionally-good-fit-recommends-a-poor-training-configuration">Case 2: An exceptionally good fit recommends a poor training configuration</a>
-              <ul>
-                <li><a href="#experimental-setup-and-results-1">Experimental setup and results</a></li>
-              </ul>
-            </li>
-            <li><a href="#case-3-small-residuals-large-prediction-errors">Case 3: Small residuals, large prediction errors</a>
-              <ul>
-                <li><a href="#experimental-setup-and-results-2">Experimental setup and results</a></li>
-              </ul>
-            </li>
-            <li><a href="#case-4-when-wed-be-better-off-not-fitting-a-scaling-law">case 4: when we&rsquo;d be better off not fitting a scaling law</a>
-              <ul>
-                <li><a href="#experimental-setup-and-results-3">Experimental setup and results</a></li>
-              </ul>
-            </li>
-          </ul>
-        </li>
-        <li><a href="#part-iii-practical-guidance-in-scaling-law-evaluation">Part III: Practical guidance in scaling law evaluation</a>
-          <ul>
-            <li><a href="#specify-the-type-of-conclusion-before-any-fitting">Specify the type of conclusion before any fitting</a></li>
-            <li><a href="#which-assessments-should-we-prioritize">Which assessments should we prioritize?</a></li>
-            <li><a href="#how-can-we-perform-these-assessments">How can we perform these assessments?</a></li>
-            <li><a href="#what-should-we-do-if-our-assessments-give-us-reason-for-concern">What should we do if our assessments give us reason for concern?</a></li>
-          </ul>
-        </li>
-        <li><a href="#related-work">Related Work</a>
-          <ul>
-            <li><a href="#concluding-remarks">Concluding remarks</a></li>
-          </ul>
-        </li>
-        <li><a href="#appendix">Appendix</a>
-          <ul>
-            <li><a href="#general-fitting-procedure">General fitting procedure</a></li>
-            <li><a href="#general-uncertainty-estimation-procedures">General uncertainty estimation procedures</a></li>
-            <li><a href="#appendix-a-motivating-example">Appendix A: Motivating example</a></li>
-            <li><a href="#appendix-b-case-1">Appendix B: Case 1</a>
-              <ul>
-                <li><a href="#constructing-the-placebo-variables-and-simulated-runs">Constructing the placebo variables and simulated runs</a></li>
-                <li><a href="#statistical-tests">Statistical tests</a></li>
-                <li><a href="#does-the-actual-width-to-depth-ratio-provide-additional-information-about-loss">Does the actual width-to-depth ratio provide additional information about loss?</a></li>
-                <li><a href="#further-limitations-of-statistical-inference">Further limitations of statistical inference</a></li>
-              </ul>
-            </li>
-            <li><a href="#appendix-c-case-2">Appendix C: Case 2</a>
-              <ul>
-                <li><a href="#evaluating-the-two-experimental-designs">Evaluating the two experimental designs</a></li>
-                <li><a href="#other-experimental-designs-and-the-coverage-check">Other experimental designs and the coverage check</a></li>
-                <li><a href="#sensitivity-and-additional-experiments">Sensitivity and additional experiments</a></li>
-              </ul>
-            </li>
-            <li><a href="#appendix-d-case-3">Appendix D: Case 3</a>
-              <ul>
-                <li><a href="#modeling-the-minimum-loss-curve">Modeling the minimum-loss curve</a></li>
-                <li><a href="#uncertainty-estimation">Uncertainty estimation</a></li>
-                <li><a href="#error-bands-from-smaller-extrapolation-experiments">Error bands from smaller extrapolation experiments</a></li>
-              </ul>
-            </li>
-            <li><a href="#appendix-e-case-4">Appendix E: Case 4</a>
-              <ul>
-                <li><a href="#how-robust-are-the-recipe-selection-results">How robust are the recipe-selection results?</a></li>
-                <li><a href="#when-is-ranking-at-a-smaller-model-size-sufficient">When is ranking at a smaller model size sufficient?</a></li>
-                <li><a href="#could-we-have-anticipated-whether-fitting-scaling-laws-would-help">Could we have anticipated whether fitting scaling laws would help?</a></li>
-              </ul>
-            </li>
-          </ul>
-        </li>
-        <li><a href="#references">References</a></li>
-      </ul>
-    </li>
-  </ul>
-</nav>
-        </nav>
+        <nav aria-label="table of contents" class="text-sm [hyphens:auto]"><p class="mb-4 font-semibold tracking-tight">On this page</p><ul>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#defining-scaling-law-reliability">Defining scaling law reliability</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#motivating-example-quantifying-our-scaling-law-fits-reliability">Motivating example: Quantifying our scaling-law fit’s reliability</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#part-i-sparknotes-from-stats-101-scaling-laws-edition">Part I: SparkNotes from Stats 101, Scaling Laws Edition</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#1-identifiability">1. Identifiability</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#2-inferential-validity">2. Inferential validity</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#3-model-validity">3. Model validity</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#putting-the-pieces-together">Putting the pieces together</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#part-ii-when-scaling-law-conclusions-go-wrong">Part II: When scaling-law conclusions go wrong</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#case-1-finding-an-effect-that-isnt-there">Case 1: Finding an effect that isn’t there</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#experimental-setup-and-results">Experimental setup and results</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#case-2-an-exceptionally-good-fit-recommends-a-poor-training-configuration">Case 2: An exceptionally good fit recommends a poor training configuration</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#experimental-setup-and-results-1">Experimental setup and results</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#case-3-small-residuals-large-prediction-errors">Case 3: Small residuals, large prediction errors</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#experimental-setup-and-results-2">Experimental setup and results</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#case-4-when-wed-be-better-off-not-fitting-a-scaling-law">case 4: when we’d be better off not fitting a scaling law</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#experimental-setup-and-results-3">Experimental setup and results</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#part-iii-practical-guidance-in-scaling-law-evaluation">Part III: Practical guidance in scaling law evaluation</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#specify-the-type-of-conclusion-before-any-fitting">Specify the type of conclusion before any fitting</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#which-assessments-should-we-prioritize">Which assessments should we prioritize?</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#how-can-we-perform-these-assessments">How can we perform these assessments?</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#what-should-we-do-if-our-assessments-give-us-reason-for-concern">What should we do if our assessments give us reason for concern?</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#related-work">Related Work</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#concluding-remarks">Concluding remarks</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#acknowledgments">Acknowledgments</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#appendix">Appendix</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#general-fitting-procedure">General fitting procedure</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#general-uncertainty-estimation-procedures">General uncertainty estimation procedures</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#appendix-a-motivating-example">Appendix A: Motivating example</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#appendix-b-case-1">Appendix B: Case 1</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#constructing-the-placebo-variables-and-simulated-runs">Constructing the placebo variables and simulated runs</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#statistical-tests">Statistical tests</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#does-the-actual-width-to-depth-ratio-provide-additional-information-about-loss">Does the actual width-to-depth ratio provide additional information about loss?</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#further-limitations-of-statistical-inference">Further limitations of statistical inference</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#appendix-c-case-2">Appendix C: Case 2</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#evaluating-the-two-experimental-designs">Evaluating the two experimental designs</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#other-experimental-designs-and-the-coverage-check">Other experimental designs and the coverage check</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#sensitivity-and-additional-experiments">Sensitivity and additional experiments</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#appendix-d-case-3">Appendix D: Case 3</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#modeling-the-minimum-loss-curve">Modeling the minimum-loss curve</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#uncertainty-estimation">Uncertainty estimation</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#error-bands-from-smaller-extrapolation-experiments">Error bands from smaller extrapolation experiments</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-4 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#appendix-e-case-4">Appendix E: Case 4</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#how-robust-are-the-recipe-selection-results">How robust are the recipe-selection results?</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#when-is-ranking-at-a-smaller-model-size-sufficient">When is ranking at a smaller model size sufficient?</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="pl-8 inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#could-we-have-anticipated-whether-fitting-scaling-laws-would-help">Could we have anticipated whether fitting scaling laws would help?</a>
+      </li>
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="font-semibold inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words no-underline" href="#references">References</a>
+      </li></ul></nav>
       </div>
     </div>
 
