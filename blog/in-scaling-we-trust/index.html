@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- This site was created with Hugo Blox. https://hugoblox.com -->
-<!-- Last Published: December 22, 2026 --><html lang="en-us" dir="ltr"
+<!-- Last Published: December 26, 2026 --><html lang="en-us" dir="ltr"
       data-wc-theme-default="system">
   
 <head>
@@ -70,7 +70,7 @@
   
     
       
-        <link rel="stylesheet" href="/css/_entry.b4432a711e4052ef7a3139df768286b13d5cf2cd819b7a8de761418236e3a757.css" integrity="sha256-tEMqcR5AUu96MTnfdoKGsT1c8s2Bm3qN52FBgjbjp1c=" crossorigin="anonymous">
+        <link rel="stylesheet" href="/css/_entry.cf9ae9834b8191b8ae679c52e50c3f8adcb5a3fd7c867cdd768f1469818b67cd.css" integrity="sha256-z5rpg0uBkbiuZ5xS5Qw/ity1o/18hnzddo8UaYGLZ80=" crossorigin="anonymous">
       
     
   
@@ -1231,9 +1231,73 @@
 .scaling-post blockquote p::before, .scaling-post blockquote p::after { content: none !important; }
 /* Side margins for this post only (the site layout's outer wrapper is 95vw). */
 div[class*="max-w-[95vw]"]:has(.scaling-post) { max-width: 82vw !important; }
+/* Figures of "In Scaling We Trust?". Inlined into the post by build_website.py.
+   Colours mirror figures/style.py (LIGHT / DARK themes); the site toggles dark mode with class "dark" on <html>. */
+.sl-fig, .sl-example, .sl-figbox {
+  --sl-surface: #ffffff; --sl-ink: #191919; --sl-ink2: #666666; --sl-grid: #e7e7e7; --sl-axis: #c2c2c2;
+  --sl-good: #257de0; --sl-bad: #f47230; --sl-third: #00b894; --sl-data: #8d949e; --sl-wash: #f1f2f4;
+  --sl-good-soft: #b6d5f8; --sl-bad-soft: #fbd0b9;
+}
+.sl-fig { margin: 2.2em 0; padding: 0; }
+.dark .sl-fig, .dark .sl-example, .dark .sl-figbox {
+  --sl-surface: #17181c; --sl-ink: #efefef; --sl-ink2: #9c9c9c; --sl-grid: #303030; --sl-axis: #474747;
+  --sl-good: #338ced; --sl-bad: #e76624; --sl-third: #00a888; --sl-data: #7d848e; --sl-wash: #23252b;
+  --sl-good-soft: #1b4a80; --sl-bad-soft: #6e3516;
+}
+.sl-fig img, .sl-fig svg { display: block; width: 100%; height: auto; margin: 0 !important; }
+.sl-fig img.sl-dark { display: none; }
+.dark .sl-fig img.sl-light { display: none; }
+.dark .sl-fig img.sl-dark { display: block; }
+.sl-fig.sl-narrow > .sl-body { max-width: 640px; margin-left: auto; margin-right: auto; }
+.sl-fig figcaption { margin-top: 0.9em; font-size: 0.85em; line-height: 1.55; color: var(--sl-ink2); text-align: left; }
+.sl-fig figcaption strong { color: var(--sl-ink); }
+/* Interactive figures: the static image is the fallback; the script hides it and fills .sl-live. */
+.sl-fig .sl-live { display: none; }
+.sl-fig.sl-on .sl-live { display: block; position: relative; }
+.sl-fig.sl-on .sl-static { display: none; }
+.sl-fig svg text { font-family: Helvetica, Arial, sans-serif; fill: var(--sl-ink2); }
+.sl-controls { display: flex; flex-wrap: wrap; gap: 0.5em 1.4em; align-items: center; margin: 0 0 0.8em; font-size: 0.8em; color: var(--sl-ink2); }
+.sl-controls .sl-group { display: inline-flex; align-items: center; gap: 0.5em; }
+.sl-controls .sl-seg { display: inline-flex; border: 1px solid var(--sl-axis); }
+.sl-controls button { font: inherit; color: var(--sl-ink2); background: transparent; border: 0; border-left: 1px solid var(--sl-axis); padding: 0.25em 0.7em; cursor: pointer; line-height: 1.4; }
+.sl-controls button:first-child { border-left: 0; }
+.sl-controls button:hover { background: var(--sl-wash); }
+.sl-controls button[aria-pressed="true"] { background: var(--sl-ink); color: var(--sl-surface); }
+.sl-controls button:focus-visible { outline: 2px solid var(--sl-good); outline-offset: 1px; }
+.sl-tip { position: absolute; pointer-events: none; z-index: 5; max-width: 260px; padding: 0.45em 0.65em; font-size: 0.75em; line-height: 1.45;
+  background: var(--sl-surface); color: var(--sl-ink); border: 1px solid var(--sl-axis); box-shadow: 0 2px 8px rgba(0,0,0,0.12); opacity: 0; transition: opacity 0.08s; }
+.sl-tip.sl-show { opacity: 1; }
+.sl-tip b { font-weight: 600; }
+.sl-readout { font-size: 0.8em; color: var(--sl-ink2); margin: 0.6em 0 0; min-height: 1.5em; }
+.sl-readout b { color: var(--sl-ink); font-weight: 600; }
+/* Collapsible "Concrete example" boxes */
+.sl-example { margin: 1.6em 0; border: 1px solid var(--sl-grid); }
+.sl-example > summary { cursor: pointer; padding: 0.6em 1em; background: var(--sl-wash); color: var(--sl-ink2); list-style-position: inside; }
+.sl-example > summary strong { color: var(--sl-ink); }
+.sl-example > summary:hover { color: var(--sl-ink); }
+.sl-example > summary:focus-visible { outline: 2px solid var(--sl-good); outline-offset: 2px; }
+.sl-example[open] > summary { border-bottom: 1px solid var(--sl-grid); }
+.sl-example > blockquote { margin: 0 !important; padding: 1em 1.2em !important; border: 0 !important; }
+.sl-example .sl-fig { margin: 1.4em 0 0.4em; }
+/* Folded figures: <details class="sl-figbox"> around a figure (collapse = "..." in captions.toml) */
+.sl-figbox { margin: 1.6em 0; border: 1px solid var(--sl-grid); }
+.sl-figbox > summary { cursor: pointer; padding: 0.6em 1em; background: var(--sl-wash); color: var(--sl-ink2); font-size: 0.9em; line-height: 1.5; list-style-position: inside; }
+.sl-figbox > summary strong { color: var(--sl-ink); }
+.sl-figbox > summary:hover { color: var(--sl-ink); }
+.sl-figbox > summary:focus-visible { outline: 2px solid var(--sl-good); outline-offset: 2px; }
+.sl-figbox[open] > summary { border-bottom: 1px solid var(--sl-grid); }
+.sl-figbox > .sl-fig { margin: 0; padding: 1.2em 1.2em 1em; }
 </style>
 <div class="scaling-post">
-<!-- > *The machine learning community has made remarkable progress in its quest to fit the world's most complex functions. Paradoxically, we rely on some rather simple functions to inform our most consequential decisions. More surprising still is that we're stumbling over some of the most basic problems in statistical modeling when trying to use them.*  -->
+
+
+
+  
+  <blockquote class="border-l-4 border-neutral-300 dark:border-neutral-600 pl-4 italic text-neutral-600 dark:text-neutral-400 my-6">
+    <p><em>The machine learning community has made remarkable progress in its quest to fit the world&rsquo;s most complex functions. Paradoxically, we rely on some rather simple functions to inform our most consequential decisions. More surprising still is that we&rsquo;re stumbling over some of the most basic problems in statistical modeling when trying to use them.</em></p>
+
+  </blockquote>
+
 <p>Scaling laws have become one of the primary tools through which we study generative models. We use them to investigate how architectural choices, training objectives, and data affect learning; to establish which properties of models change with scale; and to predict the outcomes of experiments that are too expensive to conduct. Beyond their role in scientific inquiry, scaling laws have informed some of the largest computational investments in the history of machine learning.</p>
 <p>Much of this research follows a common protocol: we train a ladder of relatively small models, fit a simple power function to their evaluation results, and use the resulting fit to draw conclusions that go beyond the experiments we have conducted. A difference between two fitted exponents becomes evidence that an architectural modification changes how loss scales; the intersection of two fitted curves becomes evidence that one training method will eventually outperform another; and the minimum of a fitted function becomes a recommendation for how to allocate a compute budget. These conclusions can have considerable consequences. They become premises of subsequent research and inform the design of experiments orders of magnitude more expensive than those from which they were drawn. The compute-allocation recommendations of Kaplan et al. (2020), for instance, influenced the training of GPT-3 (Brown et al., 2020), while scaling law experiments at Meta informed the choice to train a 405B parameter model with a compute budget of approximately $3.8 \times 10^{25}$ FLOPs (Dubey et al., 2024).</p>
 <p>Given the weight we place on these conclusions, one might expect considerable care to be taken in establishing their reliability. Yet a look at even the most influential scaling law studies suggests otherwise. Kaplan et al. (2020) report no standard errors for the exponents underlying their recommendations for allocating training compute. Hoffmann et al. (2022) report an interval of 0.454 to 0.455 for one of their compute-allocation exponents, which Besiroglu et al. (2024) later showed was implausibly narrow: &ldquo;intervals this narrow would require over 600,000 experiments&rdquo;. The problem appears to extend well beyond these two studies: in their survey of scaling law studies, Li et al. (2025) found that most papers &ldquo;do not report validating the scaling law in any meaningful way&rdquo;.</p>
@@ -1244,7 +1308,7 @@ div[class*="max-w-[95vw]"]:has(.scaling-post) { max-width: 82vw !important; }
 <li>Make more than four times as many incorrect choices between training data recipes by extrapolating scaling laws as we would by simply comparing the performance of the smaller models.</li>
 </ul>
 <p>Of particular interest to us is whether we could have anticipated these failures based on the results of the experiments from which the conclusions were drawn. Fortunately, machine learning is hardly the first field with the need to establish what we can reliably conclude from simple mathematical models of complex systems. In physics, for example, a longstanding question is how reliably a model fitted to measurements of a material&rsquo;s properties over a limited range of temperatures can predict those properties outside that temperature range. A particularly relevant finding from this literature is that the same set of experiments can provide strong evidence for some quantities estimated from a model and very little evidence for others, even when the model describes the experiments exceptionally well. The same concept applies to scaling laws: evidence that a scaling law describes a set of training runs well is not necessarily evidence that it can predict the loss of a larger model, identify the better of two training methods at a larger scale, or recommend an appropriate allocation of training compute.</p>
-<p><strong>So what should we be checking?</strong> We should start by considering the conclusion we intend to draw: which quantities do we need to estimate reliably, under which conditions, and with what degree of accuracy or precision. We can then consider what might prevent our scaling-law analysis from providing sufficiently reliable estimates of these quantities. Distinguishing between these potential problems is useful because they require different forms of evidence to detect and different approaches to resolve. Fortunately, many of these problems are well understood in statistical modeling, and many of the tools we need to assess them already exist.  Our objective here is to establish how we can use this body of knowledge to assess the particular conclusions we draw from scaling laws.</p>
+<p><strong>So what should we be checking?</strong> We should start by considering the conclusion we intend to draw: which quantities do we need to estimate reliably, under which conditions, and with what degree of accuracy or precision. We can then consider what might prevent our scaling-law analysis from providing sufficiently reliable estimates of these quantities. Distinguishing between these potential problems is useful because they require different forms of evidence to detect and different approaches to resolve. Once we&rsquo;ve made this distinction, we need not reinvent the wheel: many of these problems are well understood in statistical modeling. Our goal here is to illustrate how to recognize them in practice and what evidence to look for when drawing different types of conclusions from  scaling laws.</p>
 <p>We start by introducing three concepts from statistical modeling that help us distinguish different aspects of the reliability of a conclusion drawn from a scaling law: identifiability, inferential validity, and model validity. We then consider four common uses of scaling laws: establishing that a variable affects how loss scales, determining a compute-optimal training configuration, predicting the loss of a larger model, and selecting a training recipe for a larger model. For each, we use publicly available training runs to examine when the conclusions drawn from scaling laws are supported by the experiments and when they are not, and what checks researchers could perform to distinguish between these cases. We conclude with practical recommendations organized by the types of conclusions we intend to draw from a scaling law.</p>
 
 
@@ -1319,48 +1383,15 @@ Here, $L(N,D)$ describes the typical loss of a model with $N$ parameters trained
       </tr>
   </tbody>
 </table>
-
-  </blockquote>
-
-<p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<figure  >
-  <div class="flex justify-center	">
-    <div class="w-full" >
-          <img alt="fig1 how statistics are computed blog" 
-               srcset="/blog/in-scaling-we-trust/figures/fig1_how_statistics_are_computed_blog_hu_1cf0b862ba7f0e8.webp 320w, /blog/in-scaling-we-trust/figures/fig1_how_statistics_are_computed_blog_hu_b77dbec2925757ad.webp 480w, /blog/in-scaling-we-trust/figures/fig1_how_statistics_are_computed_blog_hu_c86b00a0880fee1c.webp 760w"
-               sizes="(max-width: 480px) 100vw, (max-width: 768px) 90vw, (max-width: 1024px) 80vw, 760px"
-               src="/blog/in-scaling-we-trust/figures/fig1_how_statistics_are_computed_blog_hu_1cf0b862ba7f0e8.webp"
-               width="760"
-               height="529"
-               loading="lazy" data-zoomable /></div>
-  </div></figure>
-</p>
-
-
-
-  
-  <blockquote class="border-l-4 border-neutral-300 dark:border-neutral-600 pl-4 italic text-neutral-600 dark:text-neutral-400 my-6">
-    <p><strong>Which of these quantities should we use to estimate how far off our prediction might be?</strong> One seemingly reasonable choice is a confidence interval with standard error estimates from a bootstrap across our entire dataset (this corresponds to the first row in the table); this is perhaps the most prevalent method for standard error estimation in the scaling laws literature.
+<figure class="sl-fig" id="fig-motivating-statistics"><div class="sl-body"><div class="sl-static"><img class="sl-light" src="figures/motivating-statistics.light.svg" alt="Six small cards, one per statistic, each pairing a grid of runs by checkpoints showing which measurements are fitted with a sketch of loss against model size showing the spread, range, residual or prediction error that the statistic measures." width="850" height="575" loading="lazy" decoding="async"><img class="sl-dark" src="figures/motivating-statistics.dark.svg" alt="" aria-hidden="true" width="850" height="575" loading="lazy" decoding="async"></div></div><figcaption><strong>Figure 1.</strong> Schematic. How each of the six statistics in the table is computed. In each card, the grid on the left shows the 42 training runs as rows, grouped by model size, and their checkpoints as columns. Colour shows how many times each loss measurement enters a refit: grey means not at all, darker blue means more often, and orange means held out for testing. The two bootstrap cards show one example resample: the checkpoint-level bootstrap redraws individual measurements, whereas the run-level bootstrap redraws whole runs. The sketch on the right of each card shows loss against model size with the fit, its extrapolation to the target, and the thing the statistic measures: the spread or range of predictions across refits, the residuals at the fitted checkpoints, or the prediction error at held-out larger sizes.</figcaption></figure>
+<details class="sl-figbox"><summary><strong>Figure 2.</strong> The five statistics computed for one prediction (loss at 1B parameters): they suggest uncertainties ranging from about 1% to about 6%.</summary><figure class="sl-fig" id="fig-motivating-statistic-values"><div class="sl-body"><div class="sl-static"><img class="sl-light" src="figures/motivating-statistic-values.light.svg" alt="Five horizontal ranges of different widths around one prediction: about plus or minus 1% for the two bootstrap intervals and the residuals, minus 3% to plus 3% for near-optimal fits, and minus 6% to plus 5% for leave-one-size-out fits." width="850" height="295" loading="lazy" decoding="async"><img class="sl-dark" src="figures/motivating-statistic-values.dark.svg" alt="" aria-hidden="true" width="850" height="295" loading="lazy" decoding="async"></div></div><figcaption><strong>Figure 2.</strong> Five of these statistics computed for one prediction: the loss of a model with 1B parameters trained on 20B tokens, which our fit predicts to be 2.93. The horizontal axis is the difference from that prediction, in percent. The thick bars are nominal 95% confidence intervals from the two bootstraps; the dots in the third row are the predictions of the six leave-one-size-out refits; the fourth row spans the smallest and largest prediction among near-optimal fits; the whisker in the last row is plus or minus the root-mean-square residual of the fit. No model was trained at this configuration, so none of these ranges can be checked against an observed loss, and the held-out extrapolation error cannot be computed for it at all. What the figure shows is that the statistics are not interchangeable: for the same prediction, they suggest uncertainties ranging from about 1% to about 6%.</figcaption></figure></details>
+<p><strong>Which of these quantities should we use to estimate how far off our prediction might be?</strong> One seemingly reasonable choice is a confidence interval with standard error estimates from a bootstrap across our entire dataset (this corresponds to the first row in the table); this is perhaps the most prevalent method for standard error estimation in the scaling laws literature.
 But do these intervals give us a good indication of the magnitude of our prediction errors? Fortunately, we can test this. Returning to our example, we fit the scaling law to subsets of our smaller models in the Porian et al. (2024) suite, predict the losses of the remaining larger models, and construct nominal 95% confidence intervals around these predictions using the checkpoint-level bootstrap. <strong>In only two of our six predictions does the interval contain the observed loss.</strong><sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> For three of these predictions, our errors are between 16 and 54 times our estimated standard errors. Note that if we were to use our scaling law to predict the loss of, say, a 1B-parameter model, our extrapolation distances would be <em>even further</em> than the ones in the simulation above, and our prediction errors could very well be larger still.</p>
+<details class="sl-figbox"><summary><strong>Figure 3.</strong> Checkpoint-level bootstrap intervals for six predictions that we can check: only two contain the observed loss.</summary><figure class="sl-fig" id="fig-motivating-bootstrap-check"><div class="sl-body"><div class="sl-static"><img class="sl-light" src="figures/motivating-bootstrap-check.light.svg" alt="Six rows of prediction errors with their bootstrap intervals; three predictions miss the observed loss by 17 to 19 percent with narrow intervals, two intervals contain the observed loss, and one narrowly misses it." width="850" height="325" loading="lazy" decoding="async"><img class="sl-dark" src="figures/motivating-bootstrap-check.dark.svg" alt="" aria-hidden="true" width="850" height="325" loading="lazy" decoding="async"></div></div><figcaption><strong>Figure 3.</strong> Testing the checkpoint-level bootstrap on predictions we can check. Each row fits the scaling law to the three, four or five smallest model sizes and predicts the loss of a larger, held-out size. The dot is the prediction error as a percentage of the observed loss, so a dot on the dashed line would be a perfect prediction. The bar around each dot is the nominal 95% confidence interval from the checkpoint-level bootstrap: blue if it contains the observed loss, orange if it does not. The text on the right gives the size of each miss in estimated standard errors. Only two of the six intervals contain the observed loss, and the three predictions made from the three smallest sizes are off by 16 to 54 standard errors.</figcaption></figure></details>
 
   </blockquote>
 
-<p><strong>What went wrong here?</strong> In short, we used a statistic that answered a different question than the one we were asking.  An analogy can provide intuition about this mismatch: consider fitting a growth curve to a child&rsquo;s monthly height measurements up to age ten. Resampling those measurements and refitting the curve can tell us how sensitive our prediction of their height at eighteen is to the measurements used for fitting. It <em>cannot</em> tell us whether our chosen curve adequately describes how children grow throughout adolescence. Similarly, for scaling laws, the variation in our predictions across bootstrap resamples need not be indicative of the magnitude of our prediction errors when extrapolating.</p>
+<p><strong>What went wrong here?</strong> In short, we used a statistic that answered a different question than the one we were asking.  An analogy can provide intuition about this mismatch: consider fitting a growth curve to a child&rsquo;s monthly height measurements up to age 10. We use this curve to predict their height at age 18. Resampling those measurements and refitting the curve can tell us how sensitive our prediction is to the measurements used for fitting. It <em>cannot</em> tell us whether our chosen curve adequately describes how children grow throughout adolescence, such that we will correctly predict their eventual height much further in the future. Similarly, for scaling laws, the variation in our predictions across bootstrap resamples need not be indicative of the magnitude of our prediction errors when extrapolating.</p>
 <p>While most of the statistics in the table above are useful in the right context, our example illustrates that they are <em>not</em> interchangeable. Which statistics we should turn to depends on the quantity we are estimating and what we want to establish about it. Asking whether a scaling-law fit is reliable is therefore not a sufficiently well-defined question in itself: we must first establish what we want to conclude from the scaling law and then determine what evidence would support that conclusion.</p>
 <h2 id="part-i-sparknotes-from-stats-101-scaling-laws-edition">Part I: SparkNotes from Stats 101, Scaling Laws Edition</h2>
 
@@ -1390,17 +1421,21 @@ Heck, we&rsquo;ll make it easy for you and give the SparkNotes on those pages ri
 <li><strong>Small residuals of a particular fit do not establish identifiability.</strong> Residuals are computed from our specific set of runs, and two sets of coefficient values can give the same loss estimates there but different estimates for runs outside this set, e.g., at different model sizes or token counts.</li>
 <li><strong>A quantity can be identifiable in principle but not in practice.</strong> Different values of a quantity may give different predictions for our runs, but these differences may be too small to distinguish given the noise in our observations. This is known as practical non-identifiability. For example, even if we vary the number of tokens per parameter across our runs, the range of values we consider may be too narrow to distinguish the separate effects of model size and training tokens on loss (cf. Kricheli et al., 2026).</li>
 </ul>
+<details class="sl-example">
+<summary><strong>Concrete example.</strong> Two sets of coefficients that fit the same runs equally well</summary>
 
 
 
   
   <blockquote class="border-l-4 border-neutral-300 dark:border-neutral-600 pl-4 italic text-neutral-600 dark:text-neutral-400 my-6">
-    <p><strong>Concrete Example.</strong> Suppose we are fitting the Chinchilla scaling law form (<a href="#eq-energy">Eq. 1</a>). In every datapoint in our set of runs, the model is trained with the same tokens per parameter ratio of 20.  For any set of coefficient values, a second set gives exactly the same loss at every fitted run: we take our first set of coefficients, exchange $\alpha$ and $\beta$ ($\alpha' = \beta$, $\beta' = \alpha$) and rescale A and B ($A' = B / 20^{\beta}$, $B' = A \cdot 20^{\alpha}$). The two sets therefore have the same residuals.</p>
+    <p>Suppose we are fitting the Chinchilla scaling law form (<a href="#eq-energy">Eq. 1</a>). In every datapoint in our set of runs, the model is trained with the same tokens per parameter ratio of 20.  For any set of coefficient values, a second set gives exactly the same loss at every fitted run: we take our first set of coefficients, exchange $\alpha$ and $\beta$ ($\alpha' = \beta$, $\beta' = \alpha$) and rescale A and B ($A' = B / 20^{\beta}$, $B' = A \cdot 20^{\alpha}$). The two sets therefore have the same residuals.</p>
 <p>Let&rsquo;s assume the first set of coefficients are those of Hoffmann et al. (2022) ($E$ = 1.69, $A$ = 406.4, $B$ = 410.7, $\alpha$ = 0.34, $\beta$  = 0.28), with compute taken as $6ND$. The token count with the lowest loss at $10^{21}$ FLOPs is 91B under the first set of coefficients and 36B under the second set that we derived just above ($E'$ = 1.69, $A'$ = 177.5, $B'$ = 1125.4, $\alpha'$ = 0.28, $\beta'$  = 0.34). These runs therefore do not identify the recommended token count. Nor should we expect them to identify predictions for any runs with tokens per parameter ratios other than 20: at 100M parameters and 80 tokens per parameter, the two predicted losses differ by 1.2 percent.</p>
 <p>On the other hand,  the two sets of coefficients predict the same loss for every model with a tokens per parameter ratio of 20, so for predictions <em>at this ratio</em>, this particular ambiguity in our coefficients does not pose a problem. Note that the residuals gave us no indication of the problem because both sets of coefficient values led to fits with the same residuals.<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup></p>
+<figure class="sl-fig" id="fig-concept-identifiability"><div class="sl-body"><div class="sl-static"><img class="sl-light" src="figures/concept-identifiability.light.svg" alt="Two U-shaped curves of predicted loss against training tokens that cross at the token count corresponding to 20 tokens per parameter and reach their minima at 36 billion and 91 billion tokens." width="850" height="360" loading="lazy" decoding="async"><img class="sl-dark" src="figures/concept-identifiability.dark.svg" alt="" aria-hidden="true" width="850" height="360" loading="lazy" decoding="async"></div></div><figcaption><strong>Figure 4.</strong> Each curve shows the loss that one set of coefficients predicts for a model trained with 10<sup>21</sup> FLOPs, as a function of how many training tokens that compute is spent on (more tokens means a smaller model). Blue uses the coefficients of Hoffmann et al. (2022); green uses the second set from the example. The dashed line marks 20 tokens per parameter, the only ratio at which any model in our set of runs was trained. The two curves cross there, which is why both sets fit every run equally well. The lowest point of each curve is the token count that the set recommends: 91B tokens for the first and 36B for the second, a factor of 2.5 apart. The runs therefore do not identify the recommended token count, even though the two fits have identical residuals.</figcaption></figure>
 
   </blockquote>
 
+</details>
 <h3 id="2-inferential-validity">2. Inferential validity</h3>
 <p><strong>Before drawing conclusions based on a scaling law estimate, we need to establish how much uncertainty there is in the estimate, and whether we have computed that uncertainty correctly.</strong></p>
 <p>Suppose we fit scaling laws for two training recipes and find that recipe A is predicted to give a lower loss than recipe B at our target model size. Even if we have run enough configurations to identify this difference, and even if our scaling law formula is correct, we do not necessarily have enough evidence to conclude that A is better. Had we trained the same models with different random seeds, we might have obtained slightly different losses, fitted different coefficients, and reached the opposite conclusion.</p>
@@ -1415,18 +1450,22 @@ Heck, we&rsquo;ll make it easy for you and give the SparkNotes on those pages ri
 <li><strong>We need to specify what varies across repetitions of our experiments.</strong> Would we train the same configurations with different random seeds? Would we sample a new training dataset? Would we train a different set of model sizes? Our estimates could vary considerably more across one type of repetition than across another. An uncertainty estimate with respect to one source of variation is not necessarily a good estimate with respect to the others.</li>
 <li><strong>The procedure must account for how the observations were obtained.</strong> Loss measurements from checkpoints of the same training run are not independent. Other dependencies can arise when models share a portion of their training or are evaluated on the same finite set of examples. Ignoring such dependencies can substantially overstate how much information our experiments provide.</li>
 </ul>
+<details class="sl-example">
+<summary><strong>Concrete example.</strong> 1,000 checkpoint measurements worth about 40</summary>
 
 
 
   
   <blockquote class="border-l-4 border-neutral-300 dark:border-neutral-600 pl-4 italic text-neutral-600 dark:text-neutral-400 my-6">
-    <p><strong>Concrete example.</strong> Suppose we fit a scaling law to 20 training runs with 50 checkpoints each. The losses at checkpoints of the same run are correlated: a run whose loss is unusually low at one checkpoint tends to have unusually low losses at subsequent checkpoints.
+    <p>Suppose we fit a scaling law to 20 training runs with 50 checkpoints each. The losses at checkpoints of the same run are correlated: a run whose loss is unusually low at one checkpoint tends to have unusually low losses at subsequent checkpoints.
 To illustrate the consequences of not accounting for this dependence in our uncertainty estimates, consider a simplified setting in which we know the shape of the loss curve and only need to estimate a constant offset. Suppose that each training run has a random offset shared by all its checkpoints, and that each checkpoint also has its own independent noise.</p>
 <p>If these two sources of noise have equal variance, the 1,000 loss measurements provide about as much information for estimating the offset as 40 independent measurements would.
 If we treat all 1,000 measurements as independent, we underestimate the standard error by a factor of approximately 5. Assuming Gaussian noise, our supposedly 95% confidence interval would contain the true value in only about 30% of repetitions of the experiment. The problem is not with the scaling law formula or the quantity we are estimating, but with how we compute its uncertainty.</p>
+<figure class="sl-fig" id="fig-concept-inference"><div class="sl-body"><div class="sl-static"><img class="sl-light" src="figures/concept-inference.light.svg" alt="Line chart on logarithmic axes: the raw number of measurements grows in proportion to checkpoints per run, while the equivalent number of independent measurements flattens out for three levels of within-run correlation." width="850" height="360" loading="lazy" decoding="async"><img class="sl-dark" src="figures/concept-inference.dark.svg" alt="" aria-hidden="true" width="850" height="360" loading="lazy" decoding="async"></div></div><figcaption><strong>Figure 5.</strong> The horizontal axis is the number of checkpoints we take from each of 20 training runs; the vertical axis is the number of independent loss measurements that those checkpoints are worth for estimating the offset in the example. Both axes are logarithmic. The orange line is the raw count, which is what we implicitly assume when we treat every checkpoint as independent. The blue lines show the actual equivalent number when a share &rho; of the noise variance is shared by all checkpoints of a run. They level off because additional checkpoints of the same run repeat that run's shared offset. The marked case is the one in the text: with 50 checkpoints per run and &rho; = 0.5, the 1,000 measurements are worth about 40 independent ones, so a standard error computed as if there were 1,000 is about five times too small.</figcaption></figure>
 
   </blockquote>
 
+</details>
 <p>The magnitude of an uncertainty estimate thus tells us nothing about its validity on its own. Recall, for instance, the implausibly narrow confidence intervals reported by Hoffmann et al. (2022), which Besiroglu et al. (2024) traced to the optimizer stopping prematurely when refitting the scaling law during bootstrapping. Conversely, a wide confidence interval may be entirely valid but tell us that we have insufficient evidence to draw our intended conclusion.</p>
 <h3 id="3-model-validity">3. Model validity</h3>
 <p><strong>We must consider not just whether we can estimate a quantity precisely under a given scaling law formula, but also whether the formula adequately describes the relationship we are interested in.</strong></p>
@@ -1442,21 +1481,34 @@ If we treat all 1,000 measurements as independent, we underestimate the standard
 <li><strong>Model validity is not just a concern when extrapolating to larger scales.</strong> Suppose we fit a scaling law that assumes the effect of model size on loss is the same for all data mixtures. If this assumption is wrong, we could reach incorrect conclusions about which mixture is best, even at model sizes within the range of our experiments.</li>
 <li><strong>A scaling law describes a relationship within the experiments used to establish it, rather than necessarily a universal property of a training method.</strong>  A scaling law fitted on models trained with particular learning rates, batch sizes, and other hyperparameters need not describe the relationship that would hold if these were chosen differently. Porian et al. (2024), for example, show that differences between the compute-optimal scaling laws of Kaplan et al. (2020) and Hoffmann et al. (2022) can largely be explained by how model parameter counts are computed, warmup duration, and hyperparameter tuning.</li>
 </ul>
+<details class="sl-example">
+<summary><strong>Concrete example.</strong> Two formulas that agree on the runs and disagree at the target</summary>
 
 
 
   
   <blockquote class="border-l-4 border-neutral-300 dark:border-neutral-600 pl-4 italic text-neutral-600 dark:text-neutral-400 my-6">
-    <p><strong>Concrete example.</strong> Suppose we are interested in predicting the loss of a model trained with $10^{21}$ FLOPs using runs at compute budgets between $10^{18}$ and $10^{19}$ FLOPs. Consider two possible relationships between loss and compute, where C is compute in units of $10^{18}$ FLOPs:</p>
+    <p>Suppose we are interested in predicting the loss of a model trained with $10^{21}$ FLOPs using runs at compute budgets between $10^{18}$ and $10^{19}$ FLOPs. Consider two possible relationships between loss and compute, where C is compute in units of $10^{18}$ FLOPs:</p>
 $$L_1(C) = 2 + C^{-0.2}$$$$L_2(C) = 3C^{-0.057}$$<p>Over the range of compute covered by our experiments, the two formulas give loss predictions that differ by less than 0.6%. Depending on the amount of noise in our observations, it could be very difficult to distinguish between them. At our target compute budget, however, the first formula predicts a loss of 2.25, while the second predicts a loss of 2.02—a difference of approximately 10%.</p>
+<figure class="sl-fig" id="fig-concept-model-validity"><div class="sl-body"><div class="sl-static"><img class="sl-light" src="figures/concept-model-validity.light.svg" alt="Two loss curves that overlap between 10^18 and 10^19 FLOPs and separate afterwards, reaching 2.25 and 2.02 at 10^21 FLOPs." width="850" height="360" loading="lazy" decoding="async"><img class="sl-dark" src="figures/concept-model-validity.dark.svg" alt="" aria-hidden="true" width="850" height="360" loading="lazy" decoding="async"></div></div><figcaption><strong>Figure 6.</strong> Predicted loss against compute budget under the two formulas of the example. The shaded region is the range of compute budgets covered by our runs; within it the two curves differ by less than 0.6%, which could easily be hidden by noise in the observations. Beyond it they separate: at the target budget of 10<sup>21</sup> FLOPs, the first formula predicts a loss of 2.25 and the second 2.02, about 10% apart. A good fit over the shaded region tells us little about which of the two to trust at the target.</figcaption></figure>
 <p>The first formula assumes that loss approaches a nonzero value as compute increases; the second assumes that loss approaches zero. Over the range of our experiments, these different assumptions have little effect on the predicted losses. At larger scales, they have a considerable effect. Even if we could estimate the coefficients of either formula with very little uncertainty, we would still need evidence that the relationship described by that formula holds sufficiently well at our target compute budget. The precision of our coefficient estimates does not provide this evidence.</p>
 
   </blockquote>
 
+</details>
 <h3 id="putting-the-pieces-together">Putting the pieces together</h3>
 <p>Hopefully, we can now better appreciate why the question we posed in our motivating example—<em>how reliable is our scaling-law fit?</em>—does not have a straightforward answer. Establishing whether our experiments sufficiently constrain a quantity of interest (identifiability), whether we correctly characterize the uncertainty in its estimate (inferential validity), and whether our formula adequately describes the underlying relationship (model validity) requires different forms of evidence. Further, evidence of one of these properties need not constitute evidence of another.</p>
 <p>How much importance we should place on establishing each of these properties, and what evidence would be sufficient to establish it, depends on the conclusion we intend to draw from the scaling law, which we use the next section to demonstrate. In Part II, we illustrate this by examining four uses of scaling laws for which the quantities of interest and the statistical problems we encounter differ. In Part III, we return to these three considerations to discuss how they should inform our choice of assessments for different types of conclusions.</p>
 <h2 id="part-ii-when-scaling-law-conclusions-go-wrong">Part II: When scaling-law conclusions go wrong</h2>
+
+
+
+  
+  <blockquote class="border-l-4 border-neutral-300 dark:border-neutral-600 pl-4 italic text-neutral-600 dark:text-neutral-400 my-6">
+    <p>Here we examine four common uses of scaling laws: establishing that a variable affects how loss scales, determining a compute-optimal training configuration, predicting the loss of a larger model, and selecting a training recipe for a larger model. For each, we use publicly available training runs to show how a seemingly reasonable analysis can lead to an incorrect or insufficiently supported conclusion, and we ask whether we could have known that something was wrong before drawing it.</p>
+
+  </blockquote>
+
 <p>So far, we have discussed three reasons why a conclusion drawn from a scaling-law fit might be unreliable. But how easily can these problems arise in practice, and how can we tell when they have arisen?</p>
 <p>We now consider four common uses of scaling laws. For each, we use publicly available model ladders to demonstrate how a seemingly reasonable analysis can lead to an incorrect or insufficiently supported conclusion. We examine what went wrong in terms of the concepts introduced in Part I and, importantly, whether we could have known something was wrong before drawing the conclusion.</p>
 <h3 id="case-1-finding-an-effect-that-isnt-there">Case 1: Finding an effect that isn&rsquo;t there</h3>
@@ -1481,68 +1533,13 @@ $$\log L(N,D,r)=\log\left(E+AN^{-\alpha}+BD^{-\beta}\right)+k\log r \tag{2}$$<p>
 <li>A version of the F-test that adjusts the test statistic according to the estimated correlation between checkpoints of the same training run and uses the number of runs, rather than checkpoints, to determine its reference distribution.</li>
 <li>A wild cluster bootstrap (<a href="https://doi.org/10.1162/rest.90.3.414" target="_blank" rel="noopener">Cameron et al., 2008</a>), in which we generate alternative sets of loss measurements under the null hypothesis, perturbing the residuals of each training run together rather than independently (see Appendix B).</li>
 </ul>
-<p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<figure  >
-  <div class="flex justify-center	">
-    <div class="w-full" >
-          <img alt="01 placebo rejection rates" 
-               srcset="/blog/in-scaling-we-trust/figures/01_placebo_rejection_rates_hu_5616ceed356de275.webp 320w, /blog/in-scaling-we-trust/figures/01_placebo_rejection_rates_hu_70471f0783c80980.webp 480w, /blog/in-scaling-we-trust/figures/01_placebo_rejection_rates_hu_eee7ac88aa18e615.webp 760w"
-               sizes="(max-width: 480px) 100vw, (max-width: 768px) 90vw, (max-width: 1024px) 80vw, 760px"
-               src="/blog/in-scaling-we-trust/figures/01_placebo_rejection_rates_hu_5616ceed356de275.webp"
-               width="760"
-               height="332"
-               loading="lazy" data-zoomable /></div>
-  </div></figure>
-</p>
+<figure class="sl-fig" id="fig-case1-placebo-rates"><div class="sl-body"><div class="sl-static"><img class="sl-light" src="figures/case1-placebo-rates.light.svg" alt="Grouped bar chart of the share of placebo variables declared significant by three tests, for 5, 20 and all checkpoints per run on Gemstones and for 5, 20 and 50 on simulated runs." width="850" height="390" loading="lazy" decoding="async"><img class="sl-dark" src="figures/case1-placebo-rates.dark.svg" alt="" aria-hidden="true" width="850" height="390" loading="lazy" decoding="async"></div></div><figcaption><strong>Figure 7.</strong> How often each test declares a placebo variable significant at a nominal 5% level. Bars are grouped by the number of checkpoints per run used in the analysis; the dashed line is the 5% rate we would expect from a well-calibrated test, since the placebo variables cannot have affected the losses. Left: 300 placebo variables assigned to the same 21 Gemstones runs. Right: 200 independently simulated suites per setting, in which the null hypothesis is true by construction. The F-test that treats checkpoints as independent (orange) rejects far too often, and more often the more checkpoints we include. The two tests that account for dependence between checkpoints of the same run stay close to 5%.</figcaption></figure>
 <p><strong>Results.</strong> The above figure shows the percentage of times that we declared the placebo variable significant under each of the tests, stratified by how many checkpoints per run were included in the analysis. Even with just five checkpoints per run on Gemstones, treating checkpoints as independent observations leads us to conclude that the coefficient for our placebo variables are statistically significant 42% of the times—very far off from the 5% rate we had expected. When using all available checkpoints (approximately 214 per run), that number goes up to 92%. By using more loss measurements from exactly the same set of training runs but treating them as independent data points, we have obtained seemingly stronger evidence for the relevance of variables that cannot have affected the models’ losses.</p>
 <p>The two tests that account for the dependence between checkpoints fare considerably better. With all available Gemstones checkpoints, they reject the null hypothesis for 9% and 3% of the placebo variables, respectively; on our simulated runs, their false-positive rates range from 4% to 8%, which is considerably closer to the intended 5% rate than the first test&rsquo;s rates, which ranged from 35% to 57%.</p>
 
   </blockquote>
 
-<p><strong>What went wrong?</strong> This is primarily a problem of <a href="#2-inferential-validity">inferential validity</a>, as our simulations with a known null hypothesis demonstrate. Suppose a training run happens to have lower losses than predicted by our original formula. Since every checkpoint of that run has the same width-to-depth ratio, all of its residuals may suggest a similar association between the ratio and loss. Treating these checkpoints as independent observations counts this same run-level association as evidence for an effect many times. Although additional checkpoints can give us more information about how loss changes with training tokens, they do not provide the same information as additional training runs with different width-to-depth ratios.</p>
-<p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<figure  >
-  <div class="flex justify-center	">
-    <div class="w-full" >
-          <img alt="case 1 checkpoint viz" 
-               srcset="/blog/in-scaling-we-trust/figures/case_1_checkpoint_viz_hu_48f8d0c1baf6632d.webp 320w, /blog/in-scaling-we-trust/figures/case_1_checkpoint_viz_hu_fe4118cec600fcf9.webp 480w, /blog/in-scaling-we-trust/figures/case_1_checkpoint_viz_hu_fa544b08f69536f9.webp 760w"
-               sizes="(max-width: 480px) 100vw, (max-width: 768px) 90vw, (max-width: 1024px) 80vw, 760px"
-               src="/blog/in-scaling-we-trust/figures/case_1_checkpoint_viz_hu_48f8d0c1baf6632d.webp"
-               width="760"
-               height="343"
-               loading="lazy" data-zoomable /></div>
-  </div></figure>
-</p>
+<p><strong>What went wrong?</strong> This is primarily a problem of <a href="#2-inferential-validity">inferential validity</a>, as our simulations with a known null hypothesis demonstrate. Suppose a training run happens to have lower losses than predicted by our original formula. Since every checkpoint of that run has the same width-to-depth ratio, all of its residuals may suggest a similar association between the ratio and loss. Treating these checkpoints as independent observations counts this same run-level association as evidence for an effect many times. Although additional checkpoints can give us more information about how loss changes with training tokens, they do not provide the same information as additional training runs with different width-to-depth ratios. This is the situation illustrated by <a href="#fig-concept-inference">the figure accompanying the example in Part I</a>: our many checkpoint measurements are worth far fewer independent observations than their count suggests.</p>
 <p><strong>Could we have known something was wrong?</strong> In this case, we could have identified the problem simply by examining the assumptions of our statistical test and how our observations were obtained. Our experiments demonstrate that accounting for within-run dependence can largely mitigate the problem.</p>
 <p>But are the alternative tests simply making it much harder to find an effect, whether it is there or not? Returning to the Gemstones runs, we now use the models&rsquo; actual width-to-depth ratios. The wild cluster bootstrap finds statistically significant evidence for including the ratio variable ($p=0.005$ for each of the three checkpoint settings). Further, adding the actual ratio reduces the fitting objective by more than adding any of the 300 placebo variables at each checkpoint setting.<sup id="fnref:8"><a href="#fn:8" class="footnote-ref" role="doc-noteref">8</a></sup></p>
 <p><strong>Is accounting for within-run dependence sufficient?</strong>   Even if we correctly account for the dependence between checkpoints, a variable may appear to explain differences in loss simply because it compensates for errors of our original formula. Suppose, for instance, that our fitted formula systematically underestimates the losses of models at some sizes and overestimates them at others. A variable whose value varies across model sizes could help account for these errors. We investigate this possibility using the Porian et al. (2024) RefinedWeb and OpenWebText2 runs, which contain seven seeds per model size. When we assign one placebo value per model size, the wild cluster bootstrap rejects the null hypothesis for 55–64% of the placebo variables, compared with 3.5–7% when we assign placebo values independently across runs.<sup id="fnref:9"><a href="#fn:9" class="footnote-ref" role="doc-noteref">9</a></sup> To assess how much of this phenomenon could be explained by systematic errors of the original scaling law formula, we investigate what happens when we <em>know</em> the underlying scaling law is correctly specified. We use our simulated training run setup, this time generating losses using the Porian experimental design. Under this setting, the rejection rate for placebo variables assigned per model size drops from 55–64% to approximately 4%. This suggests that at least part of the problem is one of <a href="#3-model-validity">model validity</a>. A variable may appear to explain differences in loss across model sizes simply because it compensates for systematic errors in our scaling law. See Appendix B for further details and two additional examples of problems that can arise when using scaling laws to establish scientific findings.</p>
@@ -1562,34 +1559,7 @@ $$\log L(N,D,r)=\log\left(E+AN^{-\alpha}+BD^{-\beta}\right)+k\log r \tag{2}$$<p>
 <li>The first developer trains models at only the four lowest compute budgets but considers several combinations of model size and token count at each (39 runs, $6.45\times10^{20}$ FLOPs in total).</li>
 <li>The second developer trains one model at each of the seven compute budgets, keeping the number of training tokens per parameter approximately constant at 20 (seven runs, $6.30\times10^{20}$ FLOPs in total).</li>
 </ul>
-<p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<figure  >
-  <div class="flex justify-center	">
-    <div class="w-full" >
-          <img alt="case 2 compute allocation comparison" 
-               srcset="/blog/in-scaling-we-trust/figures/case_2_compute_allocation_comparison_hu_b2d67eb91cede482.webp 320w, /blog/in-scaling-we-trust/figures/case_2_compute_allocation_comparison_hu_ae9c7d6d716883a6.webp 480w, /blog/in-scaling-we-trust/figures/case_2_compute_allocation_comparison_hu_87d0809f45c67cbc.webp 760w"
-               sizes="(max-width: 480px) 100vw, (max-width: 768px) 90vw, (max-width: 1024px) 80vw, 760px"
-               src="/blog/in-scaling-we-trust/figures/case_2_compute_allocation_comparison_hu_b2d67eb91cede482.webp"
-               width="760"
-               height="274"
-               loading="lazy" data-zoomable /></div>
-  </div></figure>
-</p>
+<details class="sl-figbox"><summary><strong>Figure 8.</strong> How each developer distributes their compute over the seven budgets.</summary><figure class="sl-fig" id="fig-case2-compute"><div class="sl-body"><div class="sl-static"><img class="sl-light" src="figures/case2-compute.light.svg" alt="Bar chart of total compute per individual run budget: developer 1&#x27;s bars cover only the four lowest budgets, developer 2&#x27;s cover all seven and grow with the budget." width="850" height="290" loading="lazy" decoding="async"><img class="sl-dark" src="figures/case2-compute.dark.svg" alt="" aria-hidden="true" width="850" height="290" loading="lazy" decoding="async"></div></div><figcaption><strong>Figure 8.</strong> How the two developers spend approximately the same compute. The horizontal axis lists the seven compute budgets at which an individual model can be trained; each bar is the total compute a developer spends on all of their runs at that budget. Developer 1 (blue) trains many models at each of the four lowest budgets (5, 10, 15 and 9 runs), so their compute is concentrated there. Developer 2 (orange) trains exactly one model at every budget, so most of their compute goes into the three largest runs.</figcaption></figure></details>
 <p>Both developers fit the Chinchilla scaling law formula to their respective sets of runs. For a given compute budget, they identify the combination of model size and token count that minimizes predicted loss under their fitted law, holding $N\cdot D$ fixed. We refer to this as their &ldquo;recommendation&rdquo; for a given compute budget.</p>
 <p><strong>Training runs.</strong> We use the training runs from Marin&rsquo;s Delphi scaling law experiments (Held, 2026). The authors conduct experiments with two training recipes, which we refer to by their respective optimizers: Cautious AdamC (the original recipe) and AdamH (the revised recipe). For the AdamH recipe, the suite comprises 88 runs across ten compute budgets. The seven smaller budgets (the ones primarily used in this section) range from $3\times10^{18}$ to $3\times10^{20}$ FLOPs; between 5 and 15 different combinations of model size and training tokens were trained per budget (81 runs in total). The  three larger compute budgets are $10^{21}$, $10^{22}$, and $10^{23}$ FLOPs, respectively (7 runs in total). This relatively extensive set of runs lets us examine how accurately we could have estimated the compute-optimal configurations had we conducted considerably fewer experiments. We repeat our analysis using the Cautious AdamC runs in Appendix C.</p>
 <p><strong>Analysis.</strong> We first examine how well each developer&rsquo;s scaling law describes the losses of the models they trained. To this end, we fit the Chinchilla formula to each developer&rsquo;s complete set of runs and compute the residual error of the resulting fit.</p>
@@ -1635,34 +1605,8 @@ At three of the seven target budgets, the second developer recommends training o
   </blockquote>
 
 <p><strong>What went wrong?</strong> To determine the compute-optimal configuration, we need to estimate how loss changes as we allocate a given amount of compute differently between model size and training tokens. The second developer&rsquo;s experiments primarily tell us something else: how loss changes as we increase model size and training tokens together. Despite spanning two orders of magnitude in compute, their experiments cover only a narrow range of tokens-per-parameter ratios. These runs thus provide little information about the relationship on which the recommendation depends. In fact, at every target budget, the second developer&rsquo;s scaling law recommends a configuration where the tokens-per-parameter  ratio is smaller than any of the ratios of their training runs.</p>
-<p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<figure  >
-  <div class="flex justify-center	">
-    <div class="w-full" >
-          <img alt="04 wide vs narrow coverage simple" 
-               srcset="/blog/in-scaling-we-trust/figures/04_wide_vs_narrow_coverage_simple_hu_7ed68dc2e23713e8.webp 320w, /blog/in-scaling-we-trust/figures/04_wide_vs_narrow_coverage_simple_hu_43c3b5c762ad3738.webp 480w, /blog/in-scaling-we-trust/figures/04_wide_vs_narrow_coverage_simple_hu_2405df48ab4e3b1e.webp 760w"
-               sizes="(max-width: 480px) 100vw, (max-width: 768px) 90vw, (max-width: 1024px) 80vw, 760px"
-               src="/blog/in-scaling-we-trust/figures/04_wide_vs_narrow_coverage_simple_hu_7ed68dc2e23713e8.webp"
-               width="760"
-               height="373"
-               loading="lazy" data-zoomable /></div>
-  </div></figure>
-</p>
+<figure class="sl-fig" id="fig-case2-coverage"><div class="sl-body"><div class="sl-static"><img class="sl-light" src="figures/case2-coverage.light.svg" alt="Two panels of tokens per parameter against compute budget: developer 1&#x27;s recommendation line lies on the dashed reference line among many fitted runs; developer 2&#x27;s line zigzags well below the reference and below its seven fitted runs." width="850" height="450" loading="lazy" decoding="async"><img class="sl-dark" src="figures/case2-coverage.dark.svg" alt="" aria-hidden="true" width="850" height="450" loading="lazy" decoding="async"></div></div><figcaption><strong>Figure 9.</strong> The runs each developer fitted, and what their scaling law then recommends. Each panel plots tokens per parameter (training tokens divided by model size, on a logarithmic scale) against compute budget. Grey dots are the runs the developer trained and used for fitting. The dashed black line is the reference estimate of the optimal tokens per parameter at each budget, obtained from the Delphi runs trained at that budget. The coloured line is the developer's recommendation; every point on it comes from a separate fit that leaves out the runs at that budget. Developer 1's recommendations lie on the reference line and inside the range of ratios they trained, even at the three budgets beyond their largest run. Developer 2's recommendations fall below the reference at every budget and always lie below the 15 to 28 tokens per parameter that they trained: their scaling law is being asked about a region their runs say nothing about.</figcaption></figure>
+<details class="sl-figbox"><summary><strong>Figure 10.</strong> Interactive. The loss each developer's scaling law predicts at a single compute budget, compared with the observed runs.</summary><figure class="sl-fig" id="fig-case2-budget" data-sl="case2-budget"><div class="sl-body"><div class="sl-live"></div><div class="sl-static"><img class="sl-light" src="figures/case2-budget.light.svg" alt="Loss against training tokens at one compute budget: observed points follow a dashed U-shaped reference curve; developer 1&#x27;s predicted curve has its minimum near the reference minimum, while developer 2&#x27;s curve dips far below the points on the left, with its minimum at about 0.4 times the reference token count." width="850" height="490" loading="lazy" decoding="async"><img class="sl-dark" src="figures/case2-budget.dark.svg" alt="" aria-hidden="true" width="850" height="490" loading="lazy" decoding="async"></div></div><figcaption><strong>Figure 10.</strong> A closer look at one target compute budget; <em>choose it with the buttons</em>. The horizontal axis is the number of training tokens. Because the budget is fixed, more tokens means a smaller model, and the top axis gives the corresponding tokens per parameter. Grey dots are the observed losses of the Delphi runs trained at this budget. The dashed curve is the quadratic fitted through them, and the diamond marks its minimum, our reference estimate of the optimal token count. The blue and orange curves are the losses that developer 1's and developer 2's scaling laws predict at this budget, each fitted without any run at this budget. The filled dot on each curve is its minimum, which is the developer's recommended token count; the ring of the same colour marks the trained configuration that the developer's scaling law ranks best. The shaded span is the range of tokens per parameter that developer 2 trained. Inside that span, developer 2's curve passes through the observed losses. To the left of it, the curve drops well below them, predicting improvements that the observed runs do not show, so its minimum lands at far too few tokens.</figcaption></figure></details>
 <p><strong>Could we have known something was wrong?</strong> Our developers do not have access to the extensive set of runs that we used to evaluate their recommendations. They can, however, examine whether they have trained models with configurations similar to those that their scaling law fits recommend and how much those recommendations depend on the particular runs they chose to use for their scaling law fits. We consider two assessments that our developers could have performed using only their own training runs.</p>
 <ul>
 <li><strong>Coverage of the recommended configuration in our model runs.</strong> For each of the seven target budgets, we again exclude any runs at that budget before fitting the scaling law. We check whether the recommended tokens-per-parameter ratio at the target budget lies within the range covered by the runs used for that fit. The second developer&rsquo;s recommendations fall outside this range at every target budget. Across the seven target budgets, they recommend between 0.5 and 7.4 tokens per parameter, despite having only used models with between 15 and 28 tokens per parameter in their scaling law fit. The first developer&rsquo;s recommendations lie inside the corresponding range at every target budget. Does falling outside this range generally give us reason to doubt a recommendation? We evaluate this check on 41 additional experimental designs from the Delphi suite. For each design, we consider recommendations at target budgets larger than the largest budget used for fitting. When the recommended tokens-per-parameter ratio falls outside the range covered by the runs used for fitting, the recommended token count differs from our reference estimate by a median factor of 1.7, compared with 1.2 when it falls inside this range (see Appendix C for more details).</li>
@@ -1693,34 +1637,7 @@ to these seven pairs. This formula describes how the minimum achievable loss dec
 <p><strong>Training runs.</strong> We again use the runs from Marin&rsquo;s Delphi scaling law experiments introduced in Case 2. For our main analysis, we use the AdamH runs at the seven smaller compute budgets to fit our scaling laws and those at the three larger budgets to evaluate their predictions. At each of the three larger budgets, the Delphi authors trained a single configuration, using three random seeds at each of the first two budgets and one seed at the largest budget. These runs allow us to evaluate predictions at up to 333 times the largest compute budget used to fit the scaling law.</p>
 <p><strong>Analysis.</strong> We fit both formulas using the runs at all seven smaller compute budgets. For the Delphi formula (<a href="#eq-3">Eq. 3</a>), we additionally consider fits using only the four, five, or six lowest budgets.
 At each of the three larger budgets, we have loss measurements for only one training configuration. We can thus evaluate the accuracy with which the Chinchilla formula predicts the loss of this particular combination of model size and training tokens. For the Delphi formula, however, we want to evaluate the accuracy with which it predicts the minimum achievable loss at that budget. Since the configurations trained at these larger budgets were intended to be compute-optimal, we follow the Delphi authors in treating their observed losses as approximations to the minimum achievable losses.<sup id="fnref:10"><a href="#fn:10" class="footnote-ref" role="doc-noteref">10</a></sup> We thus evaluate predictions from both formulas against the same observed losses, averaging across seeds where multiple runs are available.</p>
-<p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<figure  >
-  <div class="flex justify-center	">
-    <div class="w-full" >
-          <img alt="case3 forecast errors" 
-               srcset="/blog/in-scaling-we-trust/figures/case3_forecast_errors_hu_c8fe6c502b085f5.webp 320w, /blog/in-scaling-we-trust/figures/case3_forecast_errors_hu_926b4c42590a8613.webp 480w, /blog/in-scaling-we-trust/figures/case3_forecast_errors_hu_ecb3d6ffca07b904.webp 760w"
-               sizes="(max-width: 480px) 100vw, (max-width: 768px) 90vw, (max-width: 1024px) 80vw, 760px"
-               src="/blog/in-scaling-we-trust/figures/case3_forecast_errors_hu_c8fe6c502b085f5.webp"
-               width="760"
-               height="391"
-               loading="lazy" data-zoomable /></div>
-  </div></figure>
-</p>
+<figure class="sl-fig" id="fig-case3-extrapolation"><div class="sl-body"><div class="sl-static"><img class="sl-light" src="figures/case3-extrapolation.light.svg" alt="Line chart of loss against compute budget in which the Chinchilla curve flattens above the observed losses at large budgets while the Delphi curve passes through them, next to a paired-dot chart contrasting each fit&#x27;s small RMSE with its larger prediction error at 10^23 FLOPs." width="850" height="430" loading="lazy" decoding="async"><img class="sl-dark" src="figures/case3-extrapolation.dark.svg" alt="" aria-hidden="true" width="850" height="430" loading="lazy" decoding="async"></div></div><figcaption><strong>Figure 11.</strong> Left: loss against compute budget. Grey dots are the estimated minimum losses at the seven compute budgets used for fitting (shaded region); black dots are the observed losses at the three larger budgets (means over three seeds at 10<sup>21</sup> and 10<sup>22</sup> FLOPs, a single run at 10<sup>23</sup>). The thick blue curve is the Delphi formula fitted to all seven budgets, the thin blue curves are the same formula fitted to only the four, five or six lowest budgets, and the orange curve is the minimum loss implied by the Chinchilla formula fitted to all 81 runs. The Delphi fit to seven budgets passes through the observed losses, while the Chinchilla fit overestimates the loss at 10<sup>23</sup> FLOPs by 11.3%. Right: for each fit in the table below, the hollow dot is its fit RMSE and the filled dot is its prediction error at 10<sup>23</sup> FLOPs, on a logarithmic axis, so the length of each line shows how many times larger the prediction error is than the residuals. The fits with the smallest residuals (Delphi with four or five budgets) have larger prediction errors than the Delphi fits to six or seven budgets.</figcaption></figure>
 <table>
   <thead>
       <tr>
@@ -1783,38 +1700,12 @@ We examine whether this is the case using ten different procedures for estimatin
 <p>What about the Delphi formula, for which we have evidence that the assumed relationship holds over a considerably larger range of compute budgets? We follow the uncertainty estimation procedure of Held (2026): we resample the compute budgets (and their corresponding estimates of minimum loss) with replacement, refit the formula, and take the middle 95% of the resulting predictions. When fitting to all seven budgets, the resulting intervals contain the observed losses for all three target compute budgets. When fitting to only the five lowest budgets, however, none of the three observed losses falls within the intervals produced by this particular bootstrap procedure. This illustrates that obtaining accurate predictions can be difficult even with an appropriate formula: we still need sufficient information to estimate the relationship it describes. Restricting our experiments to these five budgets both gave us less information about the shape of the relationship and required us to extrapolate further, so it is perhaps not surprising that this uncertainty estimation technique did not give us a good indication of what the prediction error might be.<sup id="fnref:12"><a href="#fn:12" class="footnote-ref" role="doc-noteref">12</a></sup></p>
 <p><strong>Could we have known something was wrong?</strong> So far, we have seen that neither the residuals of a fit nor the variation among predictions obtained by resampling our observations necessarily gives us a good indication of the magnitude of our prediction errors. Could we instead obtain such an indication by measuring how accurately our formula extrapolates over smaller distances?</p>
 <p>We examine this question using the training runs from four suites: Delphi, Gemstones, Porian et al. (2024), and Khandelwal et al. (2026). Our general procedure for estimating extrapolation error is as follows: consider an experiment in which we have trained models ranging from 10M to 100M parameters and intend to use their losses to predict the loss of a 1B parameter model. We would like to use only the runs up to 100M parameters to estimate how far off this prediction might be. To do so, we conduct a series of smaller extrapolation experiments. For instance, we fit a scaling law using only models up to 20M parameters and measure its prediction errors on the models between 20M and 100M parameters. We repeat this procedure for different upper limits on the model sizes used for fitting and compute the root mean square of the resulting prediction errors in log loss. We then fit our scaling law to all runs up to 100M parameters to obtain our prediction for the 1B parameter model. Finally, we construct an error band around this prediction by extending 1.96 times the estimated RMSE in either direction in log loss. We use the observed loss of the 1B parameter model only to evaluate whether it falls within this band, not to construct it. Across the four suites, we repeat the analysis for different final fitting sets and evaluate their bands against the observed losses of larger models. The multiplier 1.96 is a convention, not a guarantee of 95% coverage.</p>
+<details class="sl-figbox"><summary><strong>Figure 12.</strong> Schematic of the procedure: prediction errors on held-out larger models give an error band for the target.</summary><figure class="sl-fig" id="fig-case3-backtest-procedure"><div class="sl-body"><div class="sl-static"><img class="sl-light" src="figures/case3-backtest-procedure.light.svg" alt="Diagram with four rows of dots on a model-size axis: three rows where the smallest models are used for fitting and the larger ones are held out, and a final row where all runs up to 100M are fitted and an arrow points to a 1B target." width="850" height="300" loading="lazy" decoding="async"><img class="sl-dark" src="figures/case3-backtest-procedure.dark.svg" alt="" aria-hidden="true" width="850" height="300" loading="lazy" decoding="async"></div></div><figcaption><strong>Figure 12.</strong> Schematic. Estimating extrapolation error from the runs we already have, using the example in the text. In each of the first three rows, we fit the scaling law to the smallest models only (grey dots) and measure its prediction errors on the larger models we held out (blue circles); the blue arrow shows how far that fit extrapolates. The root mean square of all these prediction errors gives us an RMSE in log loss. In the last row, we fit to all available runs and predict the loss of the target (orange circle), placing an error band of &plusmn;1.96 &times; RMSE around the prediction. Here the target is 10 times larger than the largest fitted model, whereas the largest distance over which we measured prediction errors was a factor of 5: we are extrapolating twice as far as we have been able to test.</figcaption></figure></details>
 <p>We are particularly interested in whether the usefulness of these error bands depends on how far we intend to extrapolate relative to how far we have been able to validate our scaling law. We define the extrapolation distance of a prediction as:
 </p>
 $$d=\frac{\text{Target scale}}{\text{Largest fitted scale}}$$<p>
 where scale refers to model size or compute budget, depending on the formula and experimental setup. For instance, if we have trained models up to 100M parameters and want to predict the loss of a 1B parameter model, our extrapolation distance is 10. Suppose that, in the smaller extrapolation experiments used to construct our error band, the largest extrapolation distance was 5. We would then be extrapolating twice as far as we have been able to validate our scaling law, i.e., $d=2$. We group our predictions according to the ratio of these two distances and examine how often the corresponding error bands contain the observed losses.</p>
-<p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<figure  >
-  <div class="flex justify-center	">
-    <div class="w-full" >
-          <img alt="case3 extrapolation error bands" 
-               srcset="/blog/in-scaling-we-trust/figures/case3_extrapolation_error_bands_hu_74fedffb268594c.webp 320w, /blog/in-scaling-we-trust/figures/case3_extrapolation_error_bands_hu_bdab3ee5860872c3.webp 480w, /blog/in-scaling-we-trust/figures/case3_extrapolation_error_bands_hu_2798c46af31b1566.webp 760w"
-               sizes="(max-width: 480px) 100vw, (max-width: 768px) 90vw, (max-width: 1024px) 80vw, 760px"
-               src="/blog/in-scaling-we-trust/figures/case3_extrapolation_error_bands_hu_74fedffb268594c.webp"
-               width="760"
-               height="680"
-               loading="lazy" data-zoomable /></div>
-  </div></figure>
-</p>
+<figure class="sl-fig" id="fig-case3-backtest-coverage"><div class="sl-body"><div class="sl-static"><img class="sl-light" src="figures/case3-backtest-coverage.light.svg" alt="Three horizontal bars showing the share of predictions whose observed loss falls inside the error band: 95% when extrapolating no further than tested, 73% at 1 to 10 times further, and 11% at more than 10 times further." width="850" height="290" loading="lazy" decoding="async"><img class="sl-dark" src="figures/case3-backtest-coverage.dark.svg" alt="" aria-hidden="true" width="850" height="290" loading="lazy" decoding="async"></div></div><figcaption><strong>Figure 13.</strong> How often an error band constructed as in the previous figure contains the observed loss, for 394 predictions across the four suites. Predictions are grouped by how far they extrapolate relative to the largest distance over which their prediction errors were measured: no further, 1 to 10 times further, or more than 10 times further. The blue part of each bar is the share of predictions in that group whose observed loss falls inside the band; the grey remainder is the share that falls outside. The bands contain the observed loss for 95% of predictions when we extrapolate no further than we tested, but for only 73% and 11% when we extrapolate further. The last group has just 18 predictions, all from two suites (Delphi and Gemstones).</figcaption></figure>
 <p>Across our experiments, the error bands contain the observed losses for 95% of the predictions (226 of 239) when the extrapolation distance is no greater than the largest distance over which we measured prediction errors. Coverage drops to 73% (100 of 137) when we extrapolate between one and ten times that distance, and to 11% (2 of 18) when we extrapolate more than ten times that distance.<sup id="fnref:13"><a href="#fn:13" class="footnote-ref" role="doc-noteref">13</a></sup>  Thus, the extrapolation errors we can measure from our available runs can be informative, but how informative they are depends on how far we ultimately intend to extrapolate. See Appendix D for the per-suite results and sensitivity analyses.</p>
 <p>In light of the extrapolation failure that the Marin Delphi suite documented, it is worth discussing one last aspect of <a href="#3-model-validity">model validity</a>. When predicting the loss of a larger model, we are often extrapolating not only the relationship between loss and scale but also the rules we use to set hyperparameters as a function of model size and training length. The Delphi authors experience with an earlier training recipe, called Cautious AdamC, show that this type of extrapolation can also be problematic. Their published scaling law fitted to this recipe underestimates the observed losses by approximately 0.8% and 2.5% at $10^{21}$ and $10^{22}$ FLOPs, respectively, and the model trained at $10^{23}$ FLOPs diverges. The recipe prescribes increasingly large batch sizes and learning rates for the larger runs, with the high learning rate subsequently identified as a likely cause of the divergence. This is exemplary of an important property of scaling laws: Our scaling law describes how loss changes with compute under the training setup of the fitted models; it does not account for the possibility that the training recipe itself becomes unstable at larger compute budgets. Beyond assessing the accuracy of our extrapolations, we should therefore also examine whether our recipe prescribes hyperparameter values outside the range for which we have evidence that training is stable.</p>
 <p><strong>Takeaway.</strong> To assess how accurately a scaling law predicts losses at larger scales, we should prioritize measuring its prediction errors on held-out larger models over measuring its fit residuals or the variation in predictions across resamples of our observations. We should also consider how far we intend to extrapolate relative to how far we have been able to evaluate its prediction accuracy: errors observed in smaller extrapolation experiments may substantially underestimate those at our target scale. Finally, we should examine the training configurations implied by our recipe at the target scale, particularly when they entail hyperparameter values outside the range for which we have evidence that training is stable. Problems with these configurations may not be apparent from any of the statistics we compute using our smaller runs.</p>
@@ -1833,50 +1724,26 @@ where scale refers to model size or compute budget, depending on the formula and
 <li><strong>Ranking at a smaller model size.</strong> We compare the performance of models trained with the two recipes at the largest model size our experiments cover and select the better-performing recipe.</li>
 <li><strong>Ranking by extrapolating scaling laws.</strong> We fit a separate scaling law to the evaluation results of the models trained with each recipe:
 $f(N)=E+AN^{-\gamma}$.
-where $N$ is the number of model parameters. We evaluate the two fitted scaling laws at our target model size and select the recipe with the better predicted performance. For accuracy, we fit the formula to one minus accuracy.</li>
+where $N$ is the number of model parameters. We use the two fitted scaling laws to predict performance at our target model size, then select the recipe with the better predicted performance. For accuracy, we fit the formula to one minus accuracy.</li>
 </ul>
 <p>Direct ranking relies on the assumption that the relative performance of the two recipes at the largest available model size is indicative of their relative performance at our target model size. Fitting scaling laws allows us to account for potential changes in their relative performance with model size. Whether doing so improves our selections depends on both the extent to which their relative performance changes and how accurately we can estimate these changes from our smaller-scale experiments.</p>
 <p><strong>Training runs.</strong> We use the training runs from DataDecide (Magnusson et al., 2025), which contains models trained with 25 different pretraining data recipes at 14 model sizes ranging from 4M to 1B parameters. Each configuration is trained with three random seeds, and the models are trained with approximately the same number of tokens per parameter. We use the 1B parameter models to assess the selections we would have made using the smaller models.</p>
-<p><strong>Analysis.</strong> We consider four scenarios in which we have only trained models with up to 20M, 60M, 150M, or 300M parameters, respectively, and want to select a recipe for training a 1B parameter model. In each scenario, we apply both approaches to each of the 300 possible pairs of our 25 recipes. For direct ranking, we compare the mean performance across three seeds at the largest available model size. For scaling-law extrapolation, we fit a separate scaling law for each recipe to its three-seed mean performances at all available model sizes up to and including that size. Neither approach has access to the evaluation results of the 1B parameter models when making its selections. The two approaches thus use the same largest model size and number of seeds per configuration, but do not require the same amount of training compute: training the full ladder (scaling law extrapolation) requires approximately 1.3–2.9 times as much compute as training only the largest available configuration (direct ranking).</p>
+<p><strong>Analysis.</strong> We consider four scenarios in which we have only trained models with up to 20M, 60M, 150M, or 300M parameters, respectively, and want to select a recipe for training a 1B parameter model. In each scenario, we apply both approaches to each of the 300 possible pairs of our 25 recipes. For direct ranking, we compare the mean performance across three seeds at the largest available model size. For scaling-law extrapolation, we fit a separate scaling law for each recipe to its three-seed mean performances at all available model sizes up to and including that size.  The two approaches thus use the same largest model size and number of seeds per configuration, but do not require the same amount of training compute: training the full ladder (scaling law extrapolation) requires approximately 1.3–2.9 times as much compute as training only the largest available configuration (direct ranking).</p>
 <p>We conduct the above experiment separately for three objectives: minimizing log perplexity on C4, minimizing log perplexity on the Pile, and maximizing average accuracy across ten multiple-choice tasks. For each objective, we use the mean performance across three seeds at 1B parameters to establish a reference ranking of the 25 recipes.<sup id="fnref:14"><a href="#fn:14" class="footnote-ref" role="doc-noteref">14</a></sup> We evaluate the selections made by each approach using two quantities:</p>
 <ul>
 <li><strong>Number of incorrect selections.</strong> For how many of the 300 pairs did we select the recipe with worse performance according to our reference estimates at 1B parameters?</li>
 <li><strong>Mean regret.</strong> How much performance do we lose, on average, as a result of our selections? For each pair, we compute the difference in performance at 1B between the better recipe and the recipe we selected (zero if we selected the better recipe), and average this quantity across all 300 pairs.</li>
 </ul>
-<p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<figure  >
-  <div class="flex justify-center	">
-    <div class="w-full" >
-          <img alt="case4 selection errors and regret" 
-               srcset="/blog/in-scaling-we-trust/figures/case4_selection_errors_and_regret_hu_35aed897460a8eb.webp 320w, /blog/in-scaling-we-trust/figures/case4_selection_errors_and_regret_hu_6ac47f3a74d49f06.webp 480w, /blog/in-scaling-we-trust/figures/case4_selection_errors_and_regret_hu_35dd38ca6665b629.webp 760w"
-               sizes="(max-width: 480px) 100vw, (max-width: 768px) 90vw, (max-width: 1024px) 80vw, 760px"
-               src="/blog/in-scaling-we-trust/figures/case4_selection_errors_and_regret_hu_35aed897460a8eb.webp"
-               width="760"
-               height="408"
-               loading="lazy" data-zoomable /></div>
-  </div></figure>
-</p>
-<p><strong>Results.</strong> As also observed by Magnusson et al. (2025), fitting scaling laws to account for changes in relative performance with model size does not necessarily improve our choice of training recipe. In some settings, it makes our selections considerably worse: when selecting recipes based on C4 log perplexity using runs up to 20M parameters, using scaling-law extrapolation leads to more than four times as many incorrect selections and more than an order of magnitude greater mean regret compared to using direct ranking.<sup id="fnref:15"><a href="#fn:15" class="footnote-ref" role="doc-noteref">15</a></sup> There are also settings in which extrapolation gives fewer incorrect selections, notably when selecting recipes based on the Pile log perplexity.  However, none of those advantages in selection accuracy are robust (see Appendix E).</p>
+<figure class="sl-fig" id="fig-case4-selection"><div class="sl-body"><div class="sl-static"><img class="sl-light" src="figures/case4-selection.light.svg" alt="Line charts for three objectives showing incorrect selections and mean regret for direct ranking and scaling-law extrapolation at four largest available model sizes; extrapolation is far worse on C4 and similar elsewhere." width="850" height="470" loading="lazy" decoding="async"><img class="sl-dark" src="figures/case4-selection.dark.svg" alt="" aria-hidden="true" width="850" height="470" loading="lazy" decoding="async"></div></div><figcaption><strong>Figure 14.</strong> Selections made with direct ranking (blue) and scaling-law extrapolation (orange), evaluated against the observed performance at 1B parameters. Each column is one objective; the horizontal axis is the largest model size available when making the selection. Top row: the number of the 300 recipe pairs for which the worse recipe was selected. Bottom row: mean regret, that is, the performance lost on average by acting on the selections, in nats of log perplexity or percentage points (pp) of accuracy; each objective has its own scale. Lower is better in both rows. On C4, extrapolation makes considerably more incorrect selections than direct ranking at every size, most strikingly with models up to 20M parameters (112 against 26). On the Pile and on average accuracy the two approaches are close.</figcaption></figure>
+<p><strong>Results.</strong> As also observed by Magnusson et al. (2025), fitting scaling laws to account for changes in relative performance with model size does not necessarily improve our choice of training recipe. In some settings, it makes our selections considerably worse: when selecting recipes based on C4 log perplexity using runs up to 20M parameters, using scaling-law extrapolation leads to more than four times as many incorrect selections and more than an order of magnitude greater mean regret compared to using direct ranking.<sup id="fnref:15"><a href="#fn:15" class="footnote-ref" role="doc-noteref">15</a></sup> There are also settings in which scaling-law extrapolation gives fewer incorrect selections, notably when selecting recipes based on the Pile log perplexity.  However, none of those advantages in selection accuracy are robust (see Appendix E).</p>
 
   </blockquote>
 
 <p><strong>What went wrong?</strong> When selecting between two training recipes, what matters is not how accurately we predict the respective models&rsquo; losses but whether we correctly predict which loss is lower, i.e., whether we correctly predict <em>differences</em> between losses.
-Consider our C4 results when fitting scaling laws to models up to 20M parameters. The standard deviation of the prediction errors at 1B parameters across the 25 recipes (0.161 in log perplexity) is approximately as large as the standard deviation of the observed log perplexities of the 25 recipes at 1B parameters (0.155). Thus, the errors in our predictions of loss differences between recipes are comparable in magnitude to the observed loss differences themselves, and can easily be large enough to reverse the predicted ordering of two recipes.</p>
+Consider our C4 results when fitting scaling laws to models up to 20M parameters. The standard deviation of the prediction errors at 1B parameters across the 25 recipes (0.161 in log perplexity) is approximately as large as the standard deviation of the observed log perplexities of the 25 recipes at 1B parameters (0.155). Thus, our errors when trying to predict this particular quantity (the loss difference between two recipes) are comparable in magnitude to the quantity itself, and can easily be large enough to reverse the predicted ordering of two recipes.</p>
+<details class="sl-figbox"><summary><strong>Figure 15.</strong> Interactive. Each of the 25 recipes under direct ranking, at 1B parameters, and under scaling-law extrapolation.</summary><figure class="sl-fig" id="fig-case4-recipes" data-sl="case4-recipes"><div class="sl-body"><div class="sl-live"></div><div class="sl-static"><img class="sl-light" src="figures/case4-recipes.light.svg" alt="Line chart of 25 recipes&#x27; performance relative to the median recipe across model sizes, beside a three-column chart linking each recipe&#x27;s direct-ranking value, its observed value at 1B and its scaling-law prediction; the lines to the scaling-law column cross far more often." width="850" height="430" loading="lazy" decoding="async"><img class="sl-dark" src="figures/case4-recipes.dark.svg" alt="" aria-hidden="true" width="850" height="430" loading="lazy" decoding="async"></div></div><figcaption><strong>Figure 15.</strong> Why extrapolation mis-ranks recipes. <em>Choose an objective and a largest available model size with the buttons, and point at a recipe to follow it.</em> Left: each line is one of the 25 recipes, showing its three-seed mean performance relative to the median recipe at each model size, so that the steep improvement shared by all recipes is removed and the differences between them are visible. The shaded region contains the sizes available for selection. Right: three columns of the same 25 recipes: the value at the largest available size, which is what direct ranking uses (left column), the observed value at 1B (middle), and the scaling-law prediction for 1B (right), each relative to the median of its column. Two lines that cross between neighbouring columns are a pair of recipes whose order is reversed, that is, an incorrect selection. With models up to 20M parameters on C4, the lines to the scaling-law column cross far more often: the prediction errors differ between recipes by about as much as the recipes themselves do.</figcaption></figure></details>
+<p>More generally, there are three ways in which we can end up selecting the worse of two recipes. The first is <em>seed variation</em>: the difference in performance that we measure at the largest available model size may have the wrong sign simply because we estimate it from a small number of training runs. The second is a <em>change in relative performance with scale</em>: we may measure the difference at the largest available model size correctly, but the recipe that performs better at that size need not be the one that performs better at our target model size. The third is <em>extrapolation error</em>: the scaling laws we fit in order to account for such changes have prediction errors of their own, and these errors can reverse the predicted ordering of two recipes even when their actual ordering does not change. Direct ranking is subject to the first two. Scaling-law extrapolation is intended to address the second, but it remains subject to the first and introduces the third. The C4 results above are an instance of the third.</p>
+<details class="sl-figbox"><summary><strong>Figure 16.</strong> Schematic of the three sources of selection error, drawn as the loss curves of two recipes.</summary><figure class="sl-fig" id="fig-case4-error-sources"><div class="sl-body"><div class="sl-static"><img class="sl-light" src="figures/case4-error-sources.light.svg" alt="Three small charts of two recipes&#x27; loss curves against model size, each showing a different reason the recipe selected from the available sizes is not the one with the lower loss at the target size." width="850" height="390" loading="lazy" decoding="async"><img class="sl-dark" src="figures/case4-error-sources.dark.svg" alt="" aria-hidden="true" width="850" height="390" loading="lazy" decoding="async"></div></div><figcaption><strong>Figure 16.</strong> Schematic. Three ways to select the worse of two recipes. Each panel shows the loss of two training recipes, A (blue) and B (green), as a function of model size; lower is better. The shaded region contains the model sizes we have trained. Dots are measured losses, solid lines are each recipe's actual loss (drawn lighter beyond the largest available size, where we cannot observe it), and dashed lines are scaling-law extrapolations to the target size. Left: the recipes are close and each is measured with only a few seeds, so the measured means at the largest available size come out in the wrong order. Middle: the losses are measured accurately, but the curves cross between the largest available size and the target. Right: the actual ordering never changes, but the prediction errors of the two fitted scaling laws reverse the predicted ordering. Curves and points are illustrative, not DataDecide measurements.</figcaption></figure></details>
 <p>How much we stand to gain from fitting scaling laws for recipe selection depends in part on how much the relative performance of recipes actually changes with model size.
 Before fitting scaling laws for this purpose, it is thus worth examining this relative performance difference and whether it is greater than errors we should expect from our <span style="color: green;">models</span> just because we estimate their coefficients using a finite number of seeds. We perform this analysis for the DataDecide models:  between 60M and 1B parameters, the rankings of 3% of our recipe pairs change on C4, compared with 8.7% on the Pile and 22.3% when ranking by average accuracy. In Appendix E, we simulate how frequently we would expect to observe ranking reversals due to seed variation alone if the differences in expected performance between recipes remained constant across model sizes. The observed frequency of ranking reversals on C4 is within the range obtained from our simulations; on the Pile and average accuracy, it is considerably higher.  In the latter settings, we thus have evidence that accounting for changes in relative performance with model size is actually warranted; in the former, we do not.</p>
 <p><strong>Could we have anticipated whether fitting scaling laws would help?</strong> Before relying on scaling laws to account for changes in the relative performance of recipes at our target scale, it would be worth examining whether using them helps us account for that same type of change over the range of model sizes we have already trained. If extrapolation is useful there, we might expect to see some improvement of scaling law <span style="color: green;">modeling</span> over direct ranking.</p>
@@ -1885,6 +1752,15 @@ Suppose, for instance, we have trained models with up to 150M parameters and wan
 <p>We conduct all feasible intermediate-scale selection experiments for each of our four largest available model sizes and for each of our three evaluation metrics. In all twelve settings, on average across the intermediate-scale experiments, we make fewer incorrect selections when using the direct ranking approach compared to using the scaling-law extrapolation approach. Thus, using these experiments to decide which approach to take, we would not have chosen to fit scaling laws in any of our twelve settings. In this particular suite, therefore, we could have obtained evidence against using scaling laws before training our 1B parameter models.</p>
 <p><strong>Takeaway.</strong> When using scaling laws to select a training recipe, we should assess how accurately they predict differences in performance between recipes and, ultimately, how reliably these predictions allow us to select the better recipe. Before fitting scaling laws to account for changes in relative performance with model size, examine how much the relative performance of recipes changes across the model sizes we have already trained. Accounting for seed variation can help us distinguish uncertainty in our estimates of relative performance at a given model size from changes in relative performance across model sizes. We can then examine whether fitting scaling laws actually improves our selections at held-out larger model sizes, relative to simply ranking recipes at a smaller model size. In the absence of evidence that extrapolation improves our selections, direct ranking may be a reasonable and less computationally expensive alternative.</p>
 <h2 id="part-iii-practical-guidance-in-scaling-law-evaluation">Part III: Practical guidance in scaling law evaluation</h2>
+
+
+
+  
+  <blockquote class="border-l-4 border-neutral-300 dark:border-neutral-600 pl-4 italic text-neutral-600 dark:text-neutral-400 my-6">
+    <p>Here we bring the concepts of Part I and the findings of Part II together into practical guidance. We discuss what to specify before fitting a scaling law, which assessments to prioritize for scientific inference, prediction, and decision-making, how to perform these assessments, and what to do when they give us reason for concern.</p>
+
+  </blockquote>
+
 <p>Throughout this post, we have seen that establishing the reliability of a scaling-law estimate requires considerably more than establishing how well the scaling law fits our observations. We have also seen that the different assessments we can perform tell us quite different things about the reliability of our estimates.</p>
 <p>So how should we go about designing and evaluating our next set of scaling-law experiments?</p>
 <h3 id="specify-the-type-of-conclusion-before-any-fitting">Specify the type of conclusion before any fitting</h3>
@@ -1898,8 +1774,8 @@ Suppose, for instance, we have trained models with up to 150M parameters and wan
 <p>The distinction between these questions is practically useful for two reasons. First, as we have seen in Part II, an assessment that gives us information about one of these properties need not give us much information about the others. Second, the experiments or changes to our analysis that would help us address a problem with one property can be quite different from those that would help us address a problem with another.</p>
 <h3 id="which-assessments-should-we-prioritize">Which assessments should we prioritize?</h3>
 <p>All three considerations from Part I are relevant to most uses of scaling laws. However, the quantities we are interested in and the consequences of misestimating them differ considerably across uses. Below, we discuss some assessments we would particularly emphasize for three common objectives of scaling-law studies. The assessments highlighted in bold are described in more detail in the subsequent table.</p>
-<p><strong>Scientific inference: learning something about the relationship between training variables and performance.</strong> We might be interested in the value of a scaling exponent, whether a particular architectural property affects loss, or whether there is positive transfer between modalities. In these cases, <a href="#1-identifiability">identifiability</a> of the coefficients or other quantities that we intend to interpret is particularly important. Through examining our <strong>experimental design</strong> and <strong>near-optimal fits</strong>, we can assess whether our experiments allow us to distinguish the relationships we are interested in. When making statistical claims, we should examine the <strong>assumptions of the statistical procedure</strong> and, where possible, perform <strong>empirical validation of statistical procedures</strong>, e.g., measuring the false-positive rate of a hypothesis test on simulated runs for which we know the null hypothesis is true (as in Case 1). We should also consider whether the apparent relationship could be an artifact of assumptions we have made about other relationships in the formula, e.g., through <strong>residual analysis</strong> and examining <strong>alternative formulas</strong>. Finding that a term significantly improves a scaling-law fit is not necessarily sufficient evidence for the interpretation we give to that term. Appendix B gives two further examples of challenges in using scaling laws for scientific inference: establishing a difference in loss at larger scales and interpreting fitted coefficients as evidence of cross-modal transfer. These examples illustrate how two problems we encountered elsewhere in Part II—uncertainty in extrapolated quantities and poorly constrained coefficients—can also limit the scientific conclusions we are able to draw.</p>
-<p><strong>Prediction: estimating quantities we have not directly measured.</strong> We might want to predict the loss of a larger model, estimate the compute required to reach a particular performance level, or predict performance under a new training configuration. Here, we may be less concerned with the <a href="#1-identifiability">identifiability</a> of individual coefficients than with the <a href="#1-identifiability">identifiability</a> of our prediction and the validity of the formula under the target conditions. We should particularly emphasize <strong>held-out evaluation</strong>, assessing the accuracy of predictions resembling those we ultimately intend to make. When extrapolating, consider how far we intend to extrapolate relative to how far we have been able to validate the formula. Examining <strong>near-optimal fits</strong>, <strong>sensitivity to the selection of runs</strong>, and <strong>alternative formulas</strong> can reveal how much our predictions depend on choices made when fitting the scaling law. When performing <strong>uncertainty estimation</strong>, distinguish uncertainty arising from estimating the coefficients of an assumed formula from uncertainty about whether the formula itself describes the relationship correctly (as in our motivating example). Finally, examine the <strong>training setup at the target settings.</strong> A scaling law describes relationships under the training conditions of the runs used to fit it. Ask yourself: can we confidently expect these relationships to persist under the training choices at the target scale?</p>
+<p><strong>Scientific inference: learning something about the relationship between training variables and performance.</strong> Here, we are interested not primarily in the predictions of the fitted scaling law, but in what the fit tells us about the underlying relationship. For example, we might want to estimate a scaling exponent, determine whether a particular architectural property affects loss, or understand how the benefit of additional training data depends on model size. In these cases, <a href="#1-identifiability">identifiability</a> of the coefficients or other quantities that we intend to interpret is particularly important. Through examining our <strong>experimental design</strong> and <strong>near-optimal fits</strong>, we can assess whether our experiments allow us to distinguish the relationships we are interested in. When making statistical claims, we should examine the <strong>assumptions of the statistical procedure</strong> and, where possible, perform <strong>empirical validation of statistical procedures</strong>, e.g., measuring the false-positive rate of a hypothesis test on simulated runs for which we know the null hypothesis is true (as in Case 1). We should also consider whether the apparent relationship could be an artifact of assumptions we have made about other relationships in the formula, e.g., through <strong>residual analysis</strong> and examining <strong>alternative formulas</strong>. Finding that a term significantly improves a scaling-law fit is not necessarily sufficient evidence for the interpretation we give to that term. Appendix B gives two further examples of challenges in using scaling laws for scientific inference: establishing a difference in loss at larger scales and interpreting fitted coefficients as evidence of cross-modal transfer. These examples illustrate how two problems we encountered elsewhere in Part II—uncertainty in extrapolated quantities and poorly constrained coefficients—can also limit the scientific conclusions we are able to draw.</p>
+<p><strong>Prediction: estimating quantities we have not directly measured.</strong> We might want to predict the loss of a larger model, estimate the compute required to reach a particular performance level, or predict performance under a new training configuration. Here, we may be less concerned with the <a href="#1-identifiability">identifiability</a> of individual coefficients than with the <a href="#1-identifiability">identifiability</a> of our prediction and the validity of the formula under the target conditions. We should particularly emphasize <strong>held-out evaluation</strong>, assessing the accuracy of predictions resembling those we ultimately intend to make. When extrapolating, consider how far we intend to extrapolate relative to how far we have been able to validate the formula. Examining <strong>near-optimal fits</strong>, <strong>sensitivity to the selection of runs</strong>, and <strong>alternative formulas</strong> can reveal how much our predictions depend on choices made when fitting the scaling law. When performing <strong>uncertainty estimation</strong>, distinguish uncertainty arising from estimating the coefficients of an assumed formula from uncertainty about whether the formula itself describes the relationship correctly (as in our motivating example). Finally, examine the <strong>training setup at the target settings.</strong> A scaling law describes relationships under the training conditions of the runs used to fit it (e.g., the architecture, dataset, optimizer, etc.). Unless our scaling law explicitly models how performance depends on a particular training condition, and our fitting runs sufficiently constrain this relationship, our learned fit might no longer be valid if  that condition is changed. Ask yourself: can we confidently expect these relationships to persist under the training choices at the target scale?</p>
 <p><strong>Decision-making: using estimates to choose between alternatives.</strong> We might want to select a training recipe, determine how to allocate a compute budget, or choose among possible architectures or data mixtures. Here, what matters is whether our estimates are sufficiently accurate to lead us to a good decision. We should therefore perform <strong>uncertainty estimation</strong> and <strong>held-out evaluation</strong> for the quantities that determine our decision, rather than necessarily for the individual quantities predicted by the formula. Through examining <strong>near-optimal fits</strong> and <strong>alternative formulas</strong>, we can assess how much the recommended course of action depends on artifacts of our fitting procedure or assumptions about underlying variable relationships. When optimizing over training configurations, we should examine our <strong>experimental design</strong> to establish whether our runs cover the range of configurations we might ultimately recommend. It is also worth considering how much performance we might lose by acting on our estimate. For instance, if training on 80B rather than 100B tokens would give us nearly the same loss at our compute budget, we may not need to determine the optimal token count any more precisely. Finally, through <strong>comparison against simpler alternatives</strong>, we can assess whether using a scaling law actually leads to better decisions.</p>
 <h3 id="how-can-we-perform-these-assessments">How can we perform these assessments?</h3>
 <p>We have various techniques from statistical modeling at our disposal to perform the above assessments. The table below summarizes several of the more straightforward options, including those that we encountered in our motivating example and used in Part II.</p>
@@ -1985,6 +1861,12 @@ Suppose, for instance, we have trained models with up to 150M parameters and wan
   </thead>
   <tbody>
       <tr>
+          <td>Excluding a compute budget or using near-optimal fits considerably changes the recommended training configuration, or the recommendation lies outside the region covered by our runs.</td>
+          <td>Our experiments may provide insufficient information about the loss surface in the region of interest. <em>(<a href="#1-identifiability">Identifiability</a>, <a href="#3-model-validity">model validity</a>)</em></td>
+          <td>Train configurations exploring the region containing the plausible optima (i.e., the recommended configurations).</td>
+          <td>Extending the scaling ladder while keeping the same narrow range of training configurations.</td>
+      </tr>
+      <tr>
           <td>Relevant training variables vary together, or near-optimal fits attribute very different effects to them.</td>
           <td>Our experiments do not distinguish the effects of these variables. <em>(<a href="#1-identifiability">Identifiability</a>)</em></td>
           <td>Train configurations that vary the relevant variables more independently.</td>
@@ -2001,12 +1883,6 @@ Suppose, for instance, we have trained models with up to 150M parameters and wan
           <td>We have insufficient statistical precision to establish the effect or difference.</td>
           <td>Train additional independent runs under the relevant configurations.</td>
           <td>Obtaining more measurements from the same training runs.</td>
-      </tr>
-      <tr>
-          <td>Excluding a compute budget or using near-optimal fits considerably changes the recommended training configuration, or the recommendation lies outside the region covered by our runs.</td>
-          <td>Our experiments may provide insufficient information about the loss surface in the region of interest. <em>(<a href="#1-identifiability">Identifiability</a>, <a href="#3-model-validity">model validity</a>)</em></td>
-          <td>Train configurations exploring the region containing the plausible optima (i.e., the recommended configurations).</td>
-          <td>Extending the scaling ladder while keeping the same narrow range of training configurations.</td>
       </tr>
       <tr>
           <td>Alternative formulas describe the observed losses similarly well but give substantially different estimates under the target conditions.</td>
@@ -2569,63 +2445,8 @@ For the three-coefficient formula in Case 4, the implementation uses $N/10^8$ as
 <p>The alternative formula considerably improves selection accuracy at the 20M cutoff. Unlike with the original formula, the difference between extrapolation and direct ranking at this cutoff is inconclusive under recipe resampling. The magnitude of the failure thus depends considerably on our choice of formula, although neither of the two formulas gives fewer incorrect selections than direct ranking on C4 at any of the four cutoffs.</p>
 <h4 id="when-is-ranking-at-a-smaller-model-size-sufficient">When is ranking at a smaller model size sufficient?</h4>
 <p>There are two reasons why ranking recipes at a smaller model size might lead us to select the wrong recipe. First, we may have incorrectly estimated the difference in performance at the smaller model size due to variation across seeds. Second, even if we have accurately estimated this difference, the relative performance of the recipes may change with scale.</p>
-<p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<figure  >
-  <div class="flex justify-center	">
-    <div class="w-full" >
-          <img alt="case4 sources of selection error schematic" 
-               srcset="/blog/in-scaling-we-trust/figures/case4_sources_of_selection_error_schematic_hu_e9365302a9efd5e0.webp 320w, /blog/in-scaling-we-trust/figures/case4_sources_of_selection_error_schematic_hu_f6043c23b8a26e31.webp 480w, /blog/in-scaling-we-trust/figures/case4_sources_of_selection_error_schematic_hu_83716b84498d609a.webp 760w"
-               sizes="(max-width: 480px) 100vw, (max-width: 768px) 90vw, (max-width: 1024px) 80vw, 760px"
-               src="/blog/in-scaling-we-trust/figures/case4_sources_of_selection_error_schematic_hu_e9365302a9efd5e0.webp"
-               width="760"
-               height="268"
-               loading="lazy" data-zoomable /></div>
-  </div></figure>
-</p>
 <p><strong>Does accounting for seed variation help?</strong> To investigate the first of these problems, we repeat our direct ranking experiment, but this time only select a recipe when we have statistical evidence that it performs better than the alternative at the smaller model size. Specifically, we compute a nominal 95% Welch interval for the difference in mean performance using the three seeds per recipe, and make a selection only if this interval excludes zero. The Welch interval estimates uncertainty in the difference between the two means without assuming equal variances across recipes.</p>
-<p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<figure  >
-  <div class="flex justify-center	">
-    <div class="w-full" >
-          <img alt="case4 direct ranking uncertainty" 
-               srcset="/blog/in-scaling-we-trust/figures/case4_direct_ranking_uncertainty_hu_6b135728975ff9c.webp 320w, /blog/in-scaling-we-trust/figures/case4_direct_ranking_uncertainty_hu_618d5773e731a98f.webp 480w, /blog/in-scaling-we-trust/figures/case4_direct_ranking_uncertainty_hu_bbfb975d2da24f93.webp 760w"
-               sizes="(max-width: 480px) 100vw, (max-width: 768px) 90vw, (max-width: 1024px) 80vw, 760px"
-               src="/blog/in-scaling-we-trust/figures/case4_direct_ranking_uncertainty_hu_6b135728975ff9c.webp"
-               width="760"
-               height="422"
-               loading="lazy" data-zoomable /></div>
-  </div></figure>
-</p>
+<figure class="sl-fig" id="fig-case4-direct-ranking"><div class="sl-body"><div class="sl-static"><img class="sl-light" src="figures/case4-direct-ranking.light.svg" alt="Stacked horizontal bars of correct, incorrect and withheld selections out of 300 recipe pairs for C4, Pile and average accuracy, with and without the Welch-interval requirement." width="850" height="350" loading="lazy" decoding="async"><img class="sl-dark" src="figures/case4-direct-ranking.dark.svg" alt="" aria-hidden="true" width="850" height="350" loading="lazy" decoding="async"></div></div><figcaption><strong>Figure 17.</strong> Direct ranking at 60M parameters, with and without requiring statistical evidence of a difference. For each objective, the upper bar shows what happens when we always select the recipe that performs better at 60M; the lower bar shows what happens when we select only if the 95% Welch interval for the difference excludes zero. Each bar divides the 300 recipe pairs into correct selections (blue), incorrect selections (orange) and pairs for which no selection is made (grey), judged against performance at 1B parameters. On C4, requiring evidence removes all nine incorrect selections while still selecting for 249 pairs. On the Pile, 20 incorrect selections remain: the difference at 60M is real, but it does not persist at 1B.</figcaption></figure>
 <p>On C4, when ranking recipes at 60M parameters, this reduces the number of incorrect selections from nine to zero, while still allowing us to make a selection for 249 of the 300 pairs. On the Pile, however, at the same model size, we still make 20 incorrect selections among the 276 pairs for which the interval excludes zero. While accounting for seed variation can help us establish which recipe performs better at a smaller model size, it does not tell us whether this difference persists at larger model sizes.</p>
 <p><strong>Can seed variation alone explain the changes in rankings we observe?</strong> To better understand the contrasting results on C4 and the Pile, we simulate a setting in which the expected differences in performance between recipes remain constant across model sizes, but our estimates of these differences are subject to noise.</p>
 <p>For each recipe, we use its three-seed mean performance at 1B parameters as its underlying performance value. At each model size, we independently add Gaussian noise to this value, with variance equal to the average within-recipe seed variance at that size divided by three. This approximates the variation we would expect when estimating mean performance using three seeds. Since the underlying differences between recipes are fixed, any changes in their rankings across model sizes arise solely from the added noise. We repeat this simulation 2,000 times.</p>
@@ -2701,6 +2522,21 @@ For the three-coefficient formula in Case 4, the implementation uses $N/10^8$ as
 <li>White et al., 2016. <a href="https://doi.org/10.1371/journal.pcbi.1005227" target="_blank" rel="noopener">The Limitations of Model-Based Experimental Design and Parameter Estimation in Sloppy Systems</a>. PLoS Computational Biology.</li>
 </ul>
 </div>
+<script>
+(function () {
+  function reveal() {
+    var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    var el = document.getElementById(id); if (!el) return;
+    var opened = false;
+    for (var p = el.parentElement; p; p = p.parentElement) if (p.tagName === "DETAILS" && !p.open) { p.open = true; opened = true; }
+    if (opened) el.scrollIntoView();
+  }
+  window.addEventListener("hashchange", reveal);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", reveal); else reveal();
+})();
+</script>
+<script defer src="figures/case2-budget.js"></script>
+<script defer src="figures/case4-recipes.js"></script>
 <div class="footnotes" role="doc-endnotes">
 <hr>
 <ol>

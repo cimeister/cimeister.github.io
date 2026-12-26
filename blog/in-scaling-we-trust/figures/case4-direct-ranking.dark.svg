@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 612 252" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-26T21:57:38.811559</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 252 
+L 612 252 
+L 612 0 
+L 0 0 
+L 0 252 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 133.048677 220.500854 
+L 485.937247 220.500854 
+L 485.937247 26.146033 
+L 133.048677 26.146033 
+L 133.048677 220.500854 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="133.048677" y="231.158666" transform="rotate(-0 133.048677 231.158666)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="250.678201" y="231.158666" transform="rotate(-0 250.678201 231.158666)">100</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="368.307724" y="231.158666" transform="rotate(-0 368.307724 231.158666)">200</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="485.937247" y="231.158666" transform="rotate(-0 485.937247 231.158666)">300</text>
+     </g>
+    </g>
+    <g id="text_5">
+     <text style="fill: #9c9c9c; font: 10.5px Helvetica, Arial, sans-serif; text-anchor: middle" x="309.492962" y="246.789838" transform="rotate(-0 309.492962 246.789838)">Recipe pairs (ranked at 60M parameters, evaluated at 1B)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5"/>
+     <g id="text_6">
+      <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif; text-anchor: end" x="129.548677" y="56.139399" transform="rotate(-0 129.548677 56.139399)">Always select</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6"/>
+     <g id="text_7">
+      <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif" transform="translate(3.00024 72.144562)">Select only if the 95% Welch</text>
+      <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif" transform="translate(32.840865 82.838624)">interval excludes zero</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_7"/>
+     <g id="text_8">
+      <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif; text-anchor: end" x="129.548677" y="123.704809" transform="rotate(-0 129.548677 123.704809)">Always select</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_8"/>
+     <g id="text_9">
+      <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif" transform="translate(3.00024 139.709972)">Select only if the 95% Welch</text>
+      <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif" transform="translate(32.840865 150.404034)">interval excludes zero</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_9"/>
+     <g id="text_10">
+      <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif; text-anchor: end" x="129.548677" y="191.270219" transform="rotate(-0 129.548677 191.270219)">Always select</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_10"/>
+     <g id="text_11">
+      <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif" transform="translate(3.00024 207.275381)">Select only if the 95% Welch</text>
+      <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif" transform="translate(32.840865 217.969444)">interval excludes zero</text>
+     </g>
+    </g>
+   </g>
+   <g id="text_12">
+    <text style="fill: #efefef; font: 700 10.5px Helvetica, Arial, sans-serif; text-anchor: start" x="133.048677" y="38.038457" transform="rotate(-0 133.048677 38.038457)">C4 log perplexity</text>
+   </g>
+   <g id="patch_3">
+    <path d="M 133.048677 45.609319 
+L 475.35059 45.609319 
+L 475.35059 59.511667 
+L 133.048677 59.511667 
+z
+" clip-path="url(#p00bc9f8013)" style="fill: #338ced; stroke: #17181c; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 475.35059 45.609319 
+L 485.937247 45.609319 
+L 485.937247 59.511667 
+L 475.35059 59.511667 
+z
+" clip-path="url(#p00bc9f8013)" style="fill: #e76624; stroke: #17181c; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_13">
+    <text style="fill: #efefef; font: 10.5px Helvetica, Arial, sans-serif; text-anchor: start" x="492.995019" y="55.274907" transform="rotate(-0 492.995019 55.274907)">9 incorrect</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 133.048677 66.184794 
+L 425.946191 66.184794 
+L 425.946191 80.087142 
+L 133.048677 80.087142 
+z
+" clip-path="url(#p00bc9f8013)" style="fill: #338ced; stroke: #17181c; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 425.946191 66.184794 
+L 485.937247 66.184794 
+L 485.937247 80.087142 
+L 425.946191 80.087142 
+z
+" clip-path="url(#p00bc9f8013)" style="fill: #23252b; stroke: #17181c; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_14">
+    <text style="fill: #efefef; font: 700 10.5px Helvetica, Arial, sans-serif; text-anchor: start" x="492.995019" y="75.857765" transform="rotate(-0 492.995019 75.857765)">0 incorrect</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #efefef; font: 700 10.5px Helvetica, Arial, sans-serif; text-anchor: start" x="133.048677" y="105.539883" transform="rotate(-0 133.048677 105.539883)">Pile log perplexity</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 133.048677 113.174729 
+L 455.353571 113.174729 
+L 455.353571 127.077077 
+L 133.048677 127.077077 
+z
+" clip-path="url(#p00bc9f8013)" style="fill: #338ced; stroke: #17181c; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 455.353571 113.174729 
+L 485.937247 113.174729 
+L 485.937247 127.077077 
+L 455.353571 127.077077 
+z
+" clip-path="url(#p00bc9f8013)" style="fill: #e76624; stroke: #17181c; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_16">
+    <text style="fill: #efefef; font: 10.5px Helvetica, Arial, sans-serif; text-anchor: start" x="492.995019" y="122.840317" transform="rotate(-0 492.995019 122.840317)">26 incorrect</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 133.048677 133.750204 
+L 434.180257 133.750204 
+L 434.180257 147.652552 
+L 133.048677 147.652552 
+z
+" clip-path="url(#p00bc9f8013)" style="fill: #338ced; stroke: #17181c; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 434.180257 133.750204 
+L 457.706162 133.750204 
+L 457.706162 147.652552 
+L 434.180257 147.652552 
+z
+" clip-path="url(#p00bc9f8013)" style="fill: #e76624; stroke: #17181c; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 457.706162 133.750204 
+L 485.937247 133.750204 
+L 485.937247 147.652552 
+L 457.706162 147.652552 
+z
+" clip-path="url(#p00bc9f8013)" style="fill: #23252b; stroke: #17181c; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_17">
+    <text style="fill: #efefef; font: 10.5px Helvetica, Arial, sans-serif; text-anchor: start" x="492.995019" y="143.415792" transform="rotate(-0 492.995019 143.415792)">20 incorrect</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #efefef; font: 700 10.5px Helvetica, Arial, sans-serif; text-anchor: start" x="133.048677" y="173.105293" transform="rotate(-0 133.048677 173.105293)">Average accuracy</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 133.048677 180.740139 
+L 407.125467 180.740139 
+L 407.125467 194.642487 
+L 133.048677 194.642487 
+z
+" clip-path="url(#p00bc9f8013)" style="fill: #338ced; stroke: #17181c; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 407.125467 180.740139 
+L 485.937247 180.740139 
+L 485.937247 194.642487 
+L 407.125467 194.642487 
+z
+" clip-path="url(#p00bc9f8013)" style="fill: #e76624; stroke: #17181c; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_19">
+    <text style="fill: #efefef; font: 10.5px Helvetica, Arial, sans-serif; text-anchor: start" x="492.995019" y="190.405727" transform="rotate(-0 492.995019 190.405727)">67 incorrect</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 133.048677 201.315614 
+L 225.976001 201.315614 
+L 225.976001 215.217962 
+L 133.048677 215.217962 
+z
+" clip-path="url(#p00bc9f8013)" style="fill: #338ced; stroke: #17181c; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 225.976001 201.315614 
+L 236.562658 201.315614 
+L 236.562658 215.217962 
+L 225.976001 215.217962 
+z
+" clip-path="url(#p00bc9f8013)" style="fill: #e76624; stroke: #17181c; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 236.562658 201.315614 
+L 485.937247 201.315614 
+L 485.937247 215.217962 
+L 236.562658 215.217962 
+z
+" clip-path="url(#p00bc9f8013)" style="fill: #23252b; stroke: #17181c; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_20">
+    <text style="fill: #efefef; font: 10.5px Helvetica, Arial, sans-serif; text-anchor: start" x="492.995019" y="210.981202" transform="rotate(-0 492.995019 210.981202)">9 incorrect</text>
+   </g>
+   <g id="text_21">
+    <text style="fill: #17181c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="304.199634" y="55.145649" transform="rotate(-0 304.199634 55.145649)">291</text>
+   </g>
+   <g id="text_22">
+    <text style="fill: #17181c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="279.497434" y="75.721124" transform="rotate(-0 279.497434 75.721124)">249</text>
+   </g>
+   <g id="text_23">
+    <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="455.941719" y="75.721124" transform="rotate(-0 455.941719 75.721124)">51</text>
+   </g>
+   <g id="text_24">
+    <text style="fill: #17181c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="294.201124" y="122.711059" transform="rotate(-0 294.201124 122.711059)">274</text>
+   </g>
+   <g id="text_25">
+    <text style="fill: #17181c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="470.645409" y="122.711059" transform="rotate(-0 470.645409 122.711059)">26</text>
+   </g>
+   <g id="text_26">
+    <text style="fill: #17181c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="283.614467" y="143.286534" transform="rotate(-0 283.614467 143.286534)">256</text>
+   </g>
+   <g id="text_27">
+    <text style="fill: #17181c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="445.943209" y="143.286534" transform="rotate(-0 445.943209 143.286534)">20</text>
+   </g>
+   <g id="text_28">
+    <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="471.821705" y="143.286534" transform="rotate(-0 471.821705 143.286534)">24</text>
+   </g>
+   <g id="text_29">
+    <text style="fill: #17181c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="270.087072" y="190.276469" transform="rotate(-0 270.087072 190.276469)">233</text>
+   </g>
+   <g id="text_30">
+    <text style="fill: #17181c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="446.531357" y="190.276469" transform="rotate(-0 446.531357 190.276469)">67</text>
+   </g>
+   <g id="text_31">
+    <text style="fill: #17181c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="179.512339" y="210.851944" transform="rotate(-0 179.512339 210.851944)">79</text>
+   </g>
+   <g id="text_32">
+    <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="361.249953" y="210.851944" transform="rotate(-0 361.249953 210.851944)">212</text>
+   </g>
+  </g>
+  <g id="legend_1">
+   <g id="patch_17">
+    <path d="M 4 11.157812 
+L 18 11.157812 
+L 18 4.157812 
+L 4 4.157812 
+z
+" style="fill: #338ced; stroke: #338ced; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_33">
+    <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif; text-anchor: start" x="23" y="11.157812" transform="rotate(-0 23 11.157812)">Correct selection</text>
+   </g>
+   <g id="patch_18">
+    <path d="M 114.025 11.157812 
+L 128.025 11.157812 
+L 128.025 4.157812 
+L 114.025 4.157812 
+z
+" style="fill: #e76624; stroke: #e76624; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_34">
+    <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif; text-anchor: start" x="133.025" y="11.157812" transform="rotate(-0 133.025 11.157812)">Incorrect selection</text>
+   </g>
+   <g id="patch_19">
+    <path d="M 230.167188 11.157812 
+L 244.167188 11.157812 
+L 244.167188 4.157812 
+L 230.167188 4.157812 
+z
+" style="fill: #23252b; stroke: #474747; stroke-width: 0.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_35">
+    <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif; text-anchor: start" x="249.167188" y="11.157812" transform="rotate(-0 249.167188 11.157812)">No selection</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p00bc9f8013">
+   <rect x="133.048677" y="26.146033" width="352.88857" height="194.354821"/>
+  </clipPath>
+ </defs>
+</svg>

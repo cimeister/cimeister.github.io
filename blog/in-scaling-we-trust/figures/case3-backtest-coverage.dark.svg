@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 612 208.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-26T21:57:38.335183</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 208.8 
+L 612 208.8 
+L 612 0 
+L 0 0 
+L 0 208.8 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 128.265865 174.423901 
+L 500.016543 174.423901 
+L 500.016543 31.648892 
+L 128.265865 31.648892 
+L 128.265865 174.423901 
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m7e38ae6340" d="M 0 0 
+L 0 3 
+" style="stroke: #9c9c9c; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m7e38ae6340" x="128.265865" y="174.423901" style="fill: #9c9c9c; stroke: #9c9c9c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="128.265865" y="188.081713" transform="rotate(-0 128.265865 188.081713)">0%</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m7e38ae6340" x="221.203535" y="174.423901" style="fill: #9c9c9c; stroke: #9c9c9c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="221.203535" y="188.081713" transform="rotate(-0 221.203535 188.081713)">25%</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m7e38ae6340" x="314.141204" y="174.423901" style="fill: #9c9c9c; stroke: #9c9c9c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="314.141204" y="188.081713" transform="rotate(-0 314.141204 188.081713)">50%</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m7e38ae6340" x="407.078874" y="174.423901" style="fill: #9c9c9c; stroke: #9c9c9c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="407.078874" y="188.081713" transform="rotate(-0 407.078874 188.081713)">75%</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m7e38ae6340" x="500.016543" y="174.423901" style="fill: #9c9c9c; stroke: #9c9c9c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif; text-anchor: middle" x="500.016543" y="188.081713" transform="rotate(-0 500.016543 188.081713)">100%</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="fill: #9c9c9c; font: 10.5px Helvetica, Arial, sans-serif; text-anchor: middle" x="314.141204" y="203.712885" transform="rotate(-0 314.141204 203.712885)">Share of predictions with the observed loss inside the error band</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6"/>
+     <g id="text_7">
+      <text style="fill: #efefef; font: 10px Helvetica, Arial, sans-serif" transform="translate(3.00024 149.634316)">More than 10 times further</text>
+      <text style="fill: #efefef; font: 10px Helvetica, Arial, sans-serif" transform="translate(70.78774 160.211191)">than tested</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7"/>
+     <g id="text_8">
+      <text style="fill: #efefef; font: 10px Helvetica, Arial, sans-serif" transform="translate(31.342427 102.042646)">1 to 10 times further</text>
+      <text style="fill: #efefef; font: 10px Helvetica, Arial, sans-serif" transform="translate(70.78774 112.619521)">than tested</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8"/>
+     <g id="text_9">
+      <text style="fill: #efefef; font: 10px Helvetica, Arial, sans-serif" transform="translate(16.323677 54.45332)">Extrapolating no further</text>
+      <text style="fill: #efefef; font: 10px Helvetica, Arial, sans-serif" transform="translate(14.08774 65.147383)">than the distance tested</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 128.265865 67.342644 
+L 500.016543 67.342644 
+L 500.016543 43.546809 
+L 128.265865 43.546809 
+z
+" clip-path="url(#p05b6c517ec)" style="fill: #23252b"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 128.265865 114.934314 
+L 500.016543 114.934314 
+L 500.016543 91.138479 
+L 128.265865 91.138479 
+z
+" clip-path="url(#p05b6c517ec)" style="fill: #23252b"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 128.265865 162.525983 
+L 500.016543 162.525983 
+L 500.016543 138.730148 
+L 128.265865 138.730148 
+z
+" clip-path="url(#p05b6c517ec)" style="fill: #23252b"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 128.265865 174.423901 
+L 500.016543 174.423901 
+" style="fill: none; stroke: #474747; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 128.265865 67.342644 
+L 479.795795 67.342644 
+L 479.795795 43.546809 
+L 128.265865 43.546809 
+z
+" clip-path="url(#p05b6c517ec)" style="fill: #338ced"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 128.265865 114.934314 
+L 399.616725 114.934314 
+L 399.616725 91.138479 
+L 128.265865 91.138479 
+z
+" clip-path="url(#p05b6c517ec)" style="fill: #338ced"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 128.265865 162.525983 
+L 169.571496 162.525983 
+L 169.571496 138.730148 
+L 128.265865 138.730148 
+z
+" clip-path="url(#p05b6c517ec)" style="fill: #338ced"/>
+   </g>
+   <g id="text_10">
+    <text style="fill: #9c9c9c; font: 10px Helvetica, Arial, sans-serif; text-anchor: start" x="3.06" y="22.543724" transform="rotate(-0 3.06 22.543724)">How far the prediction extrapolates, relative to the largest distance over which prediction errors were measured:</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #efefef; font: 700 11.5px Helvetica, Arial, sans-serif; text-anchor: start" x="486.795795" y="58.425742" transform="rotate(-0 486.795795 58.425742)">95%</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #9c9c9c; font: 9.5px Helvetica, Arial, sans-serif; text-anchor: start" x="515.811967" y="57.958516" transform="rotate(-0 515.811967 57.958516)">226 of 239 predictions</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #efefef; font: 700 11.5px Helvetica, Arial, sans-serif; text-anchor: start" x="406.616725" y="106.017412" transform="rotate(-0 406.616725 106.017412)">73%</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #9c9c9c; font: 9.5px Helvetica, Arial, sans-serif; text-anchor: start" x="435.632897" y="105.550185" transform="rotate(-0 435.632897 105.550185)">100 of 137 predictions</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #efefef; font: 700 11.5px Helvetica, Arial, sans-serif; text-anchor: start" x="176.571496" y="153.609081" transform="rotate(-0 176.571496 153.609081)">11%</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #9c9c9c; font: 9.5px Helvetica, Arial, sans-serif; text-anchor: start" x="204.955168" y="153.141855" transform="rotate(-0 204.955168 153.141855)">2 of 18 predictions, from two suites</text>
+   </g>
+  </g>
+  <g id="text_17">
+   <text style="fill: #efefef; font: 700 11.5px Helvetica, Arial, sans-serif" transform="translate(3.06 11.231724)">How often does the error band contain the observed loss?</text>
+   <text style="fill: #efefef; font: 700 11.5px Helvetica, Arial, sans-serif" transform="translate(3.06 23.378959)"/>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p05b6c517ec">
+   <rect x="128.265865" y="31.648892" width="371.750678" height="142.775009"/>
+  </clipPath>
+ </defs>
+</svg>
